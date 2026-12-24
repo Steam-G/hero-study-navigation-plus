@@ -1,0 +1,16 @@
+{
+  "name": "hero-study-navigation-plus",
+  "version": "1.9.7",
+  "private": true,
+  "description": "Userscript Hero.Study навигация+ для Tampermonkey / Violentmonkey",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/generate-dev-stub.mjs",
+    "version": "npm run build && git add dist/hero-study-navigation-plus.user.js"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "vite-plugin-monkey": "^8.1.1"
+  }
+}
