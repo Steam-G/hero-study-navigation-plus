@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hero.Study навигация+
 // @namespace    Violentmonkey Scripts
-// @version      1.9.7
+// @version      1.10.0
 // @author       Steam-G
 // @description  Добавляет кнопки с иконками, стилизация, всплывающие подсказки сверху, транслитерацию ФИО, быстрые и ускоренные каскадные кнопки рейтингов, быстрый переход в транскриптах, автоотслеживание статуса синхронизации ЕПВО и компактную таблицу ведомости
 // @match        https://admin.aogu.hero.study/ru/learner*
@@ -1713,5 +1713,5 @@ ${table} td[data-hero-col="comment_late"] a {
 	if (initTranscriptButtons(path)) activeFeatures.push("transcript");
 	if (initSyncDataWatcher(path)) activeFeatures.push("sync-watcher");
 	if (initGradebookCompact(path)) activeFeatures.push("gradebook");
-	initDebugBridge("1.9.7", activeFeatures);
+	initDebugBridge("1.10.0", activeFeatures);
 })();
