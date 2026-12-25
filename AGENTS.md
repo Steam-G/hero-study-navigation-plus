@@ -16,6 +16,7 @@
 - `src/features/fast-ratings.js` — одиночные и параллельные каскадные кнопки «Рейтинг №1 / №2» (`↑`, `1`, `2`, `↓`) на `/subject/view-content/*`.
 - `src/features/transcript.js` — кнопки перехода к массовой регистрации в таблице транскрипта `/ru/transcript/*` (`semesterMap`).
 - `src/features/sync-watcher.js` — автоотслеживание статуса синхронизации ЕПВО на `/ru/sync-data/view`.
+- `src/features/gradebook.js` — компактная таблица ведомости (`/*/gradebook/*`), sticky-закрепление ФИО и чекбоксов, скрытие пустых фильтров, переключатель режима, выбор строк со статусом «Ожидание» и подсветка недопуска (РД < 50).
 - `src/utils/gm.js` — безопасные обертки над `GM_addStyle` и `GM_notification`.
 - `src/utils/dom.js` — `waitForElement` (`MutationObserver`) и `findInputByLabel`.
 - `src/utils/translit.js` — транслитерация кириллицы (RU + KZ) в латиницу и `attachTranslitButton`.

@@ -1,5 +1,6 @@
 import { initDiplomPrint } from './features/diplom-print.js';
 import { initFastRatings } from './features/fast-ratings.js';
+import { initGradebookCompact } from './features/gradebook.js';
 import { initNavigation } from './features/navigation.js';
 import { initSyncDataWatcher } from './features/sync-watcher.js';
 import { initTranscriptButtons } from './features/transcript.js';
@@ -25,6 +26,10 @@ if (initTranscriptButtons(path)) {
 
 if (initSyncDataWatcher(path)) {
     activeFeatures.push('sync-watcher');
+}
+
+if (initGradebookCompact(path)) {
+    activeFeatures.push('gradebook');
 }
 
 initDebugBridge(__SCRIPT_VERSION__, activeFeatures);
