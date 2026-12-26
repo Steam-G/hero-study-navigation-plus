@@ -4225,7 +4225,7 @@
 		id: 72,
 		learner_id: 230,
 		status: 134,
-		time: 88,
+		time: 96,
 		rd: 58,
 		appeal_old_mark: 72,
 		appeal_mark: 76,
@@ -4498,7 +4498,9 @@ ${table} [data-hero-col="learner_id"] {
 }
 
 ${table} [data-hero-col="time"] {
-    white-space: nowrap !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+    font-variant-numeric: tabular-nums;
 }
 
 ${table} [data-hero-col="rd"],
@@ -4839,7 +4841,7 @@ ${table} td[data-hero-col="comment_late"] a {
 		};
 	}
 	function initGradebookCompact(path) {
-		if (!/\/gradebook\/\d+/i.test(path)) return false;
+		if (!/\/gradebook\/(\d+|view)(?:\/|$)/i.test(path)) return false;
 		addStyle(buildStyles());
 		let compact = isCompactEnabled();
 		let lastMappedColumns = [];
