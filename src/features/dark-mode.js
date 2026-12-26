@@ -163,6 +163,21 @@ function buildStyles() {
         --ng-select-marked: #293242;
         --ng-select-marked-text: #ffffff;
         --ng-select-disabled-text: #5e6a7d;
+        --ng-select-dropdown-optgroup-text: #8e99ab;
+        --ng-select-dropdown-optgroup-marked: #b8c4d6;
+        --ng-select-dropdown-option-bg: #1b212b;
+        --ng-select-dropdown-option-text: #e4ebf5;
+        --ng-select-dropdown-option-disabled: #5e6a7d;
+        --ng-select-border-lighter: #2b3545;
+        /* Angular Material expansion-panel */
+        --mat-expansion-container-background-color: #1b212b;
+        --mat-expansion-container-text-color: #e4ebf5;
+        --mat-expansion-header-text-color: #e4ebf5;
+        --mat-expansion-header-description-color: #b8c4d6;
+        --mat-expansion-header-indicator-color: #8e99ab;
+        --mat-expansion-header-hover-state-layer-color: rgba(255, 255, 255, 0.06);
+        --mat-expansion-header-focus-state-layer-color: rgba(255, 255, 255, 0.08);
+        --mat-expansion-actions-divider-color: #2b3545;
     }
 
     /* Базовый каркас и типографика */
@@ -318,6 +333,7 @@ function buildStyles() {
     ${D} .header--settings-modal-menu a:hover,
     ${D} .sidenav-footer .settings--dropdown a:hover {
         background-color: var(--hero-dm-surface-hover) !important;
+        background-image: none !important;
         color: #ffffff !important;
     }
 
@@ -382,9 +398,19 @@ function buildStyles() {
     }
 
     ${D} #search-left-menu a:hover,
-    ${D} #search-table-flexbox a:hover {
+    ${D} #search-left-menu .simplebar-content > a:hover,
+    ${D} #search-table-flexbox a:hover,
+    ${D} #search-table-flexbox .simplebar-content > a:hover {
         background-color: var(--hero-dm-surface-hover) !important;
+        background-image: none !important;
         color: #ffffff !important;
+    }
+
+    ${D} .search-block::after,
+    ${D} .search-block-table-flexbox::after,
+    ${D} #invoFilterSelect2::before,
+    ${D} #invoFilterSelect::before {
+        border-color: var(--hero-dm-surface) transparent transparent !important;
     }
 
     /* Главная страница «Навигация» (/ru) */
@@ -655,12 +681,16 @@ function buildStyles() {
     ${D} .select2-container--bootstrap .select2-results__option[aria-selected="true"],
     ${D} .select2-container--krajee .select2-results__option[aria-selected="true"] {
         background-color: var(--hero-dm-surface-alt) !important;
+        background-image: none !important;
         color: var(--hero-dm-link) !important;
     }
 
     ${D} .select2-container .select2-results__option--highlighted[aria-selected],
-    ${D} .select2-container .select2-results__option--highlighted {
+    ${D} .select2-container .select2-results__option--highlighted,
+    ${D} .customSelectPage .select2-dropdown .select2-results ul li.select2-results__option--highlighted,
+    ${D} .options li:hover {
         background-color: var(--hero-dm-accent) !important;
+        background-image: none !important;
         color: #ffffff !important;
     }
 
@@ -689,8 +719,10 @@ function buildStyles() {
         color: var(--hero-dm-text) !important;
     }
 
-    ${D} .invo-filter-select li:hover {
+    ${D} .invo-filter-select li:hover,
+    ${D} .invo-filter-wrap > .filter-result-column .invo-filter-select li:hover {
         background-color: var(--hero-dm-surface-hover) !important;
+        background-image: none !important;
         color: #ffffff !important;
     }
 
@@ -775,9 +807,15 @@ function buildStyles() {
     }
 
     ${D} .action-select-dropdown li:hover,
+    ${D} .action-select-wrapper .action-select-dropdown li a:hover,
+    ${D} .action-select-wrapper .action-select-dropdown li a:focus,
+    ${D} .action-select-wrapper .action-select-dropdown li button:hover,
     ${D} .dropdown-menu > li > a:hover,
+    ${D} .btn-group .dropdown-menu li a:hover,
     ${D} .btn-dropdown > ul li:hover {
         background-color: var(--hero-dm-surface-hover) !important;
+        background-image: none !important;
+        color: #ffffff !important;
     }
 
     ${D} .action-select-btn {
@@ -950,6 +988,10 @@ function buildStyles() {
         background-color: var(--hero-dm-surface-alt) !important;
         color: var(--hero-dm-text) !important;
         border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .chart-box {
+        background-image: none !important;
     }
 
     ${D} .import-error-info-row:nth-child(2n+1),
@@ -1694,11 +1736,41 @@ function buildStyles() {
     ${D} .ng-dropdown-panel {
         background-color: var(--hero-dm-surface) !important;
         border-color: var(--hero-dm-border) !important;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    ${D} .ng-dropdown-panel .ng-dropdown-panel-items {
+        background-color: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+        scrollbar-color: #3a4659 #151921;
+    }
+
+    ${D} .ng-dropdown-panel .ng-dropdown-header,
+    ${D} .ng-dropdown-panel .ng-dropdown-footer {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .ng-dropdown-panel .ng-dropdown-panel-items .ng-optgroup,
+    ${D} .group-control .ng-select .ng-dropdown-panel .ng-dropdown-panel-items .ng-optgroup {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-muted) !important;
+        border-bottom: 1px solid var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .ng-dropdown-panel .ng-dropdown-panel-items .ng-optgroup.ng-option-marked {
+        background-color: var(--hero-dm-surface-hover) !important;
+        color: var(--hero-dm-text) !important;
     }
 
     ${D} .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
         background-color: var(--hero-dm-surface) !important;
         color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-disabled {
+        color: var(--hero-dm-text-muted) !important;
     }
 
     ${D} .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected {
@@ -2399,6 +2471,1275 @@ function buildStyles() {
     ${D} .general-accordion.collapsed::after,
     ${D} .general-report-info__item.collapsed::after {
         border-top-color: var(--hero-dm-text-secondary) !important;
+    }
+
+    /* Страница «Настройки семестра» (/ru/semester/grade-settings/*, app-semesters) */
+    ${D} .semester-settings__menu {
+        box-shadow: none !important;
+    }
+
+    @media screen and (max-width: 1370px) {
+        ${D} .menu-semester-settings {
+            background-color: var(--hero-dm-bg) !important;
+            border: 1px solid var(--hero-dm-border) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+        }
+    }
+
+    ${D} .menu-semester-settings__item {
+        background-color: var(--hero-dm-surface) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        border-left: 3px solid transparent !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .menu-semester-settings__item .name-item {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .menu-semester-settings__item:hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+        border-color: #3a4860 !important;
+    }
+
+    ${D} .menu-semester-settings__item:hover .name-item {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .menu-semester-settings .active-item {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-left: 5px solid var(--hero-dm-link) !important;
+    }
+
+    ${D} .menu-semester-settings .active-item .name-item {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .main-block-semester {
+        background-color: var(--hero-dm-surface) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .main-block-semester__header {
+        border-bottom-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .main-block-semester__header span,
+    ${D} .count-valid-absences-block__title {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .semester-settings .main-container > .radio-btn-block {
+        background-color: var(--hero-dm-surface) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        border-top-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .form-semester .filling-form .radio-btn-block,
+    ${D} app-radio-btn .radio-btn-block {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .radio-btn-block__content .radio-item-block__label {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .radio-btn-block .checkmark,
+    ${D} .radio-btn-block .no-checkmark {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: #465772 !important;
+    }
+
+    ${D} .radio-btn-block .line-position .radio-item-block:hover .checkmark,
+    ${D} .radio-btn-block .line-position .radio-item-block:hover .no-checkmark {
+        border-color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .radio-btn-block .checkmark .checkmark-i,
+    ${D} .radio-btn-block .no-checkmark .checkmark-i {
+        background-color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .radio-btn-block__save {
+        background-color: var(--hero-dm-accent) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .radio-btn-block__save:hover {
+        background-color: var(--hero-dm-accent-hover) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .form-semester .filling-form .control-item .input-component .label-control .form-input,
+    ${D} .input-component .label-control .form-input,
+    ${D} .input-component .label-control .form-textarea,
+    ${D} .form-semester .positions-calendar .calendar-input-custom {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+        -webkit-text-fill-color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .input-component .label-control .form-input:hover,
+    ${D} .input-component .label-control .form-textarea:hover,
+    ${D} .select-component .ng-select .ng-select-container:hover {
+        border-color: #465772 !important;
+        box-shadow: none !important;
+    }
+
+    ${D} .input-component .label-control .form-input::placeholder,
+    ${D} .input-component .label-control .form-textarea::placeholder {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .disable-input-component .form-input,
+    ${D} .disable-input-component .form-textarea,
+    ${D} .select-component .readonly-status .ng-select-container,
+    ${D} .select-component .ng-select.ng-select-disabled .ng-select-container {
+        background-color: #191f29 !important;
+        color: #6c788a !important;
+        -webkit-text-fill-color: #6c788a !important;
+    }
+
+    ${D} .select-component .ng-select-container {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .select-component .ng-select span,
+    ${D} .select-component .ng-select .ng-select-container .ng-value-container .ng-value,
+    ${D} .select-component .ng-select .ng-select-container .ng-value-container .ng-input > input {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .select-component .ng-select .ng-select-container .ng-value-container .ng-placeholder {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .select-component .ng-dropdown-panel,
+    ${D} .select-component .ng-dropdown-panel.ng-select-bottom,
+    ${D} .form-semester .filling-form .ng-select .ng-select-bottom,
+    ${D} .select-component .ng-dropdown-panel .ng-dropdown-panel-items {
+        background-color: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    ${D} .select-component.multiple .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .select-component.multiple .ng-dropdown-header,
+    ${D} .select-component .select-container .list-visual-multi {
+        background-color: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48) !important;
+    }
+
+    ${D} .select-component .select-container .list-visual-multi__list .__list-item {
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .select-component.multiple .select-item-v {
+        background-color: rgba(110, 168, 254, 0.16) !important;
+    }
+
+    ${D} .select-component.multiple .select-item-v__item,
+    ${D} .select-component.multiple .select-item-v__delete,
+    ${D} .select-component .select-container .count-multiselect {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .select-component input[type="checkbox"] + label::before {
+        background-color: var(--hero-dm-input-bg) !important;
+        border: 1px solid #465772 !important;
+        box-shadow: none !important;
+    }
+
+    ${D} .select-component .ng-header-tmp-s,
+    ${D} .input-component .label-control .word-count-block__text,
+    ${D} .list-with-icon__text {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .input-component .label-control .clear-btn:hover {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .label-control__text {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .description-text {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .label-control__text-short {
+        background-color: rgba(110, 168, 254, 0.16) !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} app-text-hint .icon-ifo svg path[stroke="#0066FF"],
+    ${D} app-text-hint .icon-ifo svg path[stroke="#0066ff"] {
+        stroke: var(--hero-dm-link) !important;
+    }
+
+    ${D} .tooltip-info .mdc-tooltip__surface,
+    ${D} .tooltip-information-info {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48) !important;
+    }
+
+    ${D} .tooltip-error-text {
+        background-color: #3d1f24 !important;
+        color: #ff8a80 !important;
+        border: 1px solid #9b4242 !important;
+    }
+
+    ${D} .count-valid-absences-block__warning {
+        background-color: #332914 !important;
+        border-color: #b08620 !important;
+        color: #f2cc60 !important;
+    }
+
+    ${D} .count-valid-absences-block__warning p,
+    ${D} .count-valid-absences-block__warning strong,
+    ${D} .count-valid-absences-block__warning mat-icon {
+        color: #f2cc60 !important;
+    }
+
+    ${D} .semester-settings .ngx-spinner-overlay {
+        background-color: rgba(19, 23, 30, 0.78) !important;
+    }
+
+    /* Страницы расписания (app-learner-schedule, app-week, app-month, app-day, scheduling) */
+    ${D} .calendar-page-wrapper {
+        background-color: var(--hero-dm-surface) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .calendar-page-wrapper.scheduling {
+        background-color: transparent !important;
+        border: none !important;
+    }
+
+    ${D} .subject-component,
+    ${D} .calendar-page-wrapper .scheduling-wrapper .scheduling-aside {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+        box-shadow: -6px 0 24px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    ${D} .scheduling-aside,
+    ${D} .selected-list .learner-scroll-container {
+        scrollbar-color: #39465c #1b212b;
+    }
+
+    ${D} .scheduling-aside::-webkit-scrollbar-track,
+    ${D} .selected-list .learner-scroll-container::-webkit-scrollbar-track {
+        background-color: var(--hero-dm-surface) !important;
+    }
+
+    ${D} .scheduling-aside::-webkit-scrollbar-thumb,
+    ${D} .selected-list .learner-scroll-container::-webkit-scrollbar-thumb {
+        background-color: #39465c !important;
+    }
+
+    ${D} .scheduling-main .subject-component {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    ${D} .subject-component h2,
+    ${D} .schedule-component-header--top-line h2,
+    ${D} .subject-component .subjectCountUsers span,
+    ${D} .selected-count {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .subject-component h3 {
+        color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .mat-button-toggle-group {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .mat-button-toggle-group .mat-button-toggle {
+        background-color: transparent !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .mat-button-toggle-group .mat-button-toggle .mat-button-toggle-button,
+    ${D} .schedule-component-header--bottom-line .mat-button-toggle-group .mat-button-toggle .mat-button-toggle-label-content {
+        color: inherit !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .mat-button-toggle-group .mat-button-toggle:hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .mat-button-toggle-group .mat-button-toggle.mat-button-toggle-checked {
+        background-color: rgba(45, 103, 196, 0.28) !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .paginator-range-actions,
+    ${D} .schedule-component-header--bottom-line .paginator-range-actions .btn-group {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .paginator-range-actions .btn-group button,
+    ${D} .schedule-component-header--bottom-line button.filter {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .paginator-range-actions .btn-group button:hover:not([disabled]),
+    ${D} .schedule-component-header--bottom-line button.filter:hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+        border-color: #465772 !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .paginator-range-actions .btn-group button svg {
+        fill: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .paginator-range-actions .btn-group button[disabled] {
+        background-color: #191f29 !important;
+        color: #5e6a7d !important;
+        border-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .filter-wrapper {
+        background-color: var(--hero-dm-surface) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .filter-wrapper .title {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .schedule-component-header--bottom-line .filter-wrapper > button {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-link-hover) !important;
+        border-top: 1px solid var(--hero-dm-border) !important;
+    }
+
+    ${D} .event-hours .item,
+    ${D} .event-hours .item .lesson-divider span {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .event-hours .item .divider {
+        background-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .event-hours .item .lesson-divider,
+    ${D} .event-hours .item .lesson-divider::after {
+        border-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .event-days .item {
+        border-right-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .event-day-name-header {
+        border-top-color: var(--hero-dm-border) !important;
+        background-color: transparent !important;
+    }
+
+    ${D} .event-day-name-header .header-block,
+    ${D} .event-day-name-header .header-block span {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .event-days .item.weekend .event-day-name-header .header-block,
+    ${D} .event-days .item.weekend .event-day-name-header .header-block span {
+        color: #f4836c !important;
+    }
+
+    ${D} .event-days .item.today .event-day-name-header {
+        border-top-color: var(--hero-dm-link) !important;
+        background-color: rgba(45, 103, 196, 0.16) !important;
+        background-image: linear-gradient(to top, rgba(45, 103, 196, 0.04), rgba(110, 168, 254, 0.2)) !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .event-days .item.today .event-day-name-header .header-block,
+    ${D} .event-days .item.today .event-day-name-header .header-block span {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .event-day-list .event {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-left: 1px solid var(--hero-dm-border) !important;
+        border-right: 1px solid var(--hero-dm-border) !important;
+        border-bottom: 1px solid var(--hero-dm-border) !important;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .event-day-list .event:hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .event-days .item.previous .event {
+        opacity: 0.72 !important;
+    }
+
+    ${D} .event-day-list .event .event--time {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .event-day-list .event .event--title,
+    ${D} .event-title {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .event-day-list .event .event--place,
+    ${D} .event-day-list .event .event--place span,
+    ${D} .event-list .event .event--place {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .month-component .overlay-horizontal,
+    ${D} .month-component .overlay-horizontal .item,
+    ${D} .month-component .overlay-vertical .item,
+    ${D} .month-component--header,
+    ${D} .month-component--grid,
+    ${D} .dayOfTheWeek,
+    ${D} .month-component .day-names,
+    ${D} .month-grid .day-names {
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .month-component .day-names,
+    ${D} .dayOfTheWeek,
+    ${D} .month-component .week-date .date-text,
+    ${D} .dayOfTheMonth--number {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .month-component .week-date.enabled,
+    ${D} .week-date.enabled,
+    ${D} .month-nav .date {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .month-component .week-date.enabled.today::after {
+        background-color: rgba(45, 103, 196, 0.14) !important;
+        background-image: linear-gradient(to top, rgba(45, 103, 196, 0.04), rgba(110, 168, 254, 0.18)) !important;
+    }
+
+    ${D} .month-component .week-date.enabled.today .date-text,
+    ${D} .month-nav .date span {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .month-component .week-date.weekend,
+    ${D} .month-component .week-date.enabled.weekend {
+        background-color: rgba(255, 255, 255, 0.02) !important;
+    }
+
+    ${D} .dayOfTheMonth--event:not(.live):not(.more),
+    ${D} .event_holidays {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-top: 1px solid var(--hero-dm-border-subtle) !important;
+        border-right: 1px solid var(--hero-dm-border-subtle) !important;
+        border-bottom: 1px solid var(--hero-dm-border-subtle) !important;
+        box-shadow: none !important;
+    }
+
+    ${D} .dayOfTheMonth--event:not(.live):not(.more):hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .dayOfTheMonth--event:not(.live) .title,
+    ${D} .holidays__name {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .dayOfTheMonth--event:not(.live) .time,
+    ${D} .holidays__transfer {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .group-control .mat-mdc-form-field {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .group-control .mat-mdc-form-field .mat-mdc-input-element,
+    ${D} .group-control .mat-form-field-appearance-fill .mat-mdc-form-field-flex .mat-mdc-form-field-infix input {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .group-control .mat-mdc-form-field input::placeholder {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .group-control.icon_dp .mat-mdc-form-field-icon-suffix {
+        border-left-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .calendar-event-popup .mat-mdc-dialog-surface,
+    ${D} .filter-event-popup .mat-mdc-dialog-surface,
+    ${D} .general-event-popup .mat-mdc-dialog-surface,
+    ${D} .event-conflict .mat-mdc-dialog-surface,
+    ${D} .calendar-event-popup .popup,
+    ${D} .calendar-event-popup .popup--header,
+    ${D} .calendar-event-popup .popup--body {
+        background-color: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .calendar-event-popup .popup--header a {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .calendar-event-popup .popup--header span,
+    ${D} .calendar-event-popup .event-group,
+    ${D} .calendar-event-popup .event-group span,
+    ${D} .calendar-event-popup .event-group p,
+    ${D} .calendar-event-popup .event-group div {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .subjectInfo {
+        background-color: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .subjectInfo li {
+        border-bottom-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .subjectInfo li > span {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-right-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .auditorium_place {
+        background-color: rgba(110, 168, 254, 0.16) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .scheduling-main .form-holder,
+    ${D} .periods__group-btn,
+    ${D} .periods .group_checkbox,
+    ${D} .periods .lesson-expansion,
+    ${D} .periods .lesson-expansion .form-holder,
+    ${D} .filter_block_sidebar,
+    ${D} .employee-group .employee-result > div {
+        background-color: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .mat-expansion-panel,
+    ${D}.${DARK_CLASS} .mat-expansion-panel-header,
+    ${D}.${DARK_CLASS} .mat-expansion-panel-header.mat-expanded,
+    ${D}.${DARK_CLASS} .lesson-expansion .mat-expansion-panel-header {
+        background: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D}.${DARK_CLASS} .mat-expansion-panel-header:hover,
+    ${D}.${DARK_CLASS} .mat-expansion-panel-header:focus,
+    ${D}.${DARK_CLASS} .mat-expansion-panel-header.mat-expanded:hover,
+    ${D}.${DARK_CLASS} .mat-expansion-panel-header.mat-expanded:focus,
+    ${D}.${DARK_CLASS} .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:not([aria-disabled="true"]):hover,
+    ${D}.${DARK_CLASS} .mat-expansion-panel .mat-expansion-panel-header:not([aria-disabled="true"]).cdk-keyboard-focused,
+    ${D}.${DARK_CLASS} .mat-expansion-panel .mat-expansion-panel-header:not([aria-disabled="true"]).cdk-program-focused,
+    ${D}.${DARK_CLASS} .subject-expansion > .mat-expansion-panel-header:hover,
+    ${D}.${DARK_CLASS} .subject-expansion > .mat-expansion-panel-header:focus,
+    ${D}.${DARK_CLASS} .subject-expansion > .mat-expansion-panel-header.mat-expanded:hover,
+    ${D}.${DARK_CLASS} .subject-expansion > .mat-expansion-panel-header.mat-expanded:focus,
+    ${D}.${DARK_CLASS} .lesson-expansion .mat-expansion-panel-header:hover,
+    ${D}.${DARK_CLASS} .lesson-expansion .mat-expansion-panel-header:focus {
+        background: var(--hero-dm-surface-hover) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D}.${DARK_CLASS} .group-collapse > .mat-expansion-panel-header,
+    ${D}.${DARK_CLASS} .group-collapse > .mat-expansion-panel-header.mat-expanded,
+    ${D}.${DARK_CLASS} .group-collapse .mat-expansion-panel-header,
+    ${D} .group-collapse .stream,
+    ${D} .streams-parent .stream .mat-expansion-panel-header-title > div:first-child {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D}.${DARK_CLASS} .group-collapse > .mat-expansion-panel-header:hover,
+    ${D}.${DARK_CLASS} .group-collapse > .mat-expansion-panel-header:focus,
+    ${D}.${DARK_CLASS} .group-collapse > .mat-expansion-panel-header.mat-expanded:hover,
+    ${D}.${DARK_CLASS} .group-collapse > .mat-expansion-panel-header.mat-expanded:focus,
+    ${D}.${DARK_CLASS} .group-collapse .mat-expansion-panel-header:hover,
+    ${D}.${DARK_CLASS} .group-collapse .mat-expansion-panel-header:focus {
+        background: var(--hero-dm-surface-hover) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D}.${DARK_CLASS} .lesson-expansion.disabled-panel .mat-expansion-panel-header,
+    ${D}.${DARK_CLASS} .lesson-expansion.disabled-panel .mat-expansion-panel-header:hover,
+    ${D}.${DARK_CLASS} .lesson-expansion.disabled-panel .mat-expansion-panel-header:focus {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .mat-mdc-menu-item:hover {
+        background-image: none !important;
+        background-color: var(--hero-dm-surface-hover) !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .mat-calendar,
+    ${D} .mat-datepicker-content {
+        background-color: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .mat-calendar-body-cell .mat-calendar-body-cell-content {
+        color: var(--hero-dm-text) !important;
+    }
+
+    /* Настройка расписаний (/ru/timetable-exam/view/*, /ru/timetable/*) */
+    ${D} .calendar-page-wrapper .scheduling-wrapper .scheduling-aside mat-accordion .streams-parent .stream .mat-expansion-panel-header-title > div:first-child:not(.active) {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .calendar-page-wrapper .scheduling-wrapper .scheduling-aside mat-accordion .streams-parent .stream .mat-expansion-panel-header-title > div:first-child:not(.active):hover {
+        background: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .calendar-page-wrapper .scheduling-wrapper .scheduling-aside mat-accordion .streams-parent .stream .mat-expansion-panel-header-title > div:first-child.active {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .streams-parent .event {
+        background-color: var(--hero-dm-surface) !important;
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .streams-parent .event span,
+    ${D} .streams-parent .event.type_cycle p {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .filter_block_sidebar input {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .filter_block_sidebar .mat-button-toggle-appearance-standard .mat-button-toggle-label-content {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-secondary) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .filter_block_sidebar .mat-button-toggle-appearance-standard.mat-button-toggle-checked .mat-button-toggle-label-content {
+        background-color: rgba(45, 103, 196, 0.28) !important;
+        color: var(--hero-dm-link-hover) !important;
+        border-color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .mat-mdc-tab-group,
+    ${D} .mat-mdc-tab-nav-bar,
+    ${D} .mat-mdc-tab,
+    ${D} .mat-mdc-tab-link {
+        --mat-tab-active-label-text-color: #6ea8fe;
+        --mat-tab-active-hover-label-text-color: #9ec5fe;
+        --mat-tab-inactive-label-text-color: #8e99ab;
+        --mat-tab-inactive-hover-label-text-color: #e4ebf5;
+        --mat-tab-active-indicator-color: #6ea8fe;
+    }
+
+    ${D} .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .mat-mdc-tab:not(.mdc-tab--active) .mdc-tab__text-label {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .stream-info .item,
+    ${D} .exam-settings .item {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .stream-info .item span {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .datepicker_custom_input .mat-form-field-appearance-fill .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .datepicker_custom_input .mat-form-field-appearance-fill .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-infix,
+    ${D} .datepicker_custom_input .mat-form-field-appearance-fill .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-infix input {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .datepicker_custom_input .mat-form-field-appearance-fill .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-icon-suffix button {
+        color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .employee-group > div {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .employee-group input {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .employee-group .employee-result > div .model-item {
+        background-color: rgba(110, 168, 254, 0.16) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .schedule-error {
+        color: #ff9c94 !important;
+    }
+
+    ${D} .settings-view .subject-component .subjectInfo li {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .selected-wrapper .selected-list,
+    ${D} .selected-list {
+        background-color: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .selected-list .item.header {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-bottom: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .selected-list .item.header .sort_column,
+    ${D} .selected-list .item.header .label-radio-field > span {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .selected-list .item:not(.header) {
+        color: var(--hero-dm-text) !important;
+        border-bottom: 1px solid var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .selected-list .item:not(.header):hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .selected-list .item:not(.header) .learner-name-wrapper,
+    ${D} .selected-list .item:not(.header) span {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .selected-list .item.highlighted,
+    ${D} .selected-list .item.conflict.highlighted {
+        background-color: rgba(45, 103, 196, 0.24) !important;
+    }
+
+    ${D} .selected-list .item.conflict {
+        background-color: rgba(211, 47, 47, 0.14) !important;
+        color: #ff8a80 !important;
+    }
+
+    ${D} .selected-list .item.conflict span {
+        color: #ff8a80 !important;
+    }
+
+    ${D} .selected-list .item .lessons_type span,
+    ${D} .selected-list .item.conflict .lessons_type span,
+    ${D} .selected-list .item .lessons_type span.disabled,
+    ${D} .lessons_type span {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-muted) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+    }
+
+    ${D} .selected-list .item .lessons_type span.active,
+    ${D} .selected-list .item.conflict .lessons_type span.active,
+    ${D} .lessons_type span.active {
+        background-color: #1f3320 !important;
+        color: #7ee787 !important;
+        border: 1px solid #37603c !important;
+    }
+
+    ${D} .learner-name-wrapper svg {
+        fill: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .selected-wrapper p {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .scheduling-main .stream-view > .panel-controls button,
+    ${D} .viewTableWrapper--form > .panel-controls button {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .scheduling-main .stream-view > .panel-controls button svg,
+    ${D} .viewTableWrapper--form > .panel-controls button svg {
+        fill: var(--hero-dm-text) !important;
+    }
+
+    ${D} .scheduling-main .stream-view > .panel-controls button:hover:not([disabled]),
+    ${D} .viewTableWrapper--form > .panel-controls button:hover:not([disabled]) {
+        background-color: rgba(45, 103, 196, 0.24) !important;
+        border-color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .scheduling-main .stream-view > .panel-controls button:hover:not([disabled]) svg,
+    ${D} .viewTableWrapper--form > .panel-controls button:hover:not([disabled]) svg {
+        fill: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .scheduling-main .stream-view > .panel-controls button[disabled],
+    ${D} .viewTableWrapper--form > .panel-controls button[disabled] {
+        background-color: #191f29 !important;
+        border-color: var(--hero-dm-border-subtle) !important;
+        opacity: 0.55;
+    }
+
+    ${D} .scheduling-main .stream-view > .panel-controls button[disabled] svg,
+    ${D} .viewTableWrapper--form > .panel-controls button[disabled] svg {
+        fill: #5e6a7d !important;
+    }
+
+    /* Дашборд (/ru/site/dashboard) */
+    ${D} .main-info-block--list li:not(.progress-round) {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        border-left-color: #4d6280 !important;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24) !important;
+    }
+
+    ${D} .main-info-block--list li.progress-round {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    ${D} .main-info-block--list li > span {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .main-info-block--list li > p {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .main-info-block--list li > p > span {
+        background-color: rgba(120, 170, 0, 0.18) !important;
+        color: #9be9a8 !important;
+    }
+
+    ${D} .main-info-block--list li > p > span > svg {
+        fill: #9be9a8 !important;
+    }
+
+    ${D} .main-info-block--list li > p > span.minus {
+        background-color: rgba(235, 87, 87, 0.18) !important;
+        color: #ff8c82 !important;
+    }
+
+    ${D} .main-info-block--list li > p > span.minus > svg {
+        fill: #ff8c82 !important;
+    }
+
+    ${D} .chart-box {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+    }
+
+    ${D} .chart-title {
+        background-color: var(--hero-dm-surface-alt) !important;
+        box-shadow: none !important;
+    }
+
+    ${D} .chart-title h2 {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .chart-title hr {
+        background: var(--hero-dm-border) !important;
+    }
+
+    ${D} .chart-title span {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    /* Карты мира Google GeoChart */
+    ${D} .chart-wrapper svg rect[fill="#ffffff"] {
+        fill: var(--hero-dm-surface) !important;
+    }
+
+    ${D} .chart-wrapper svg path[fill="#f5f5f5"] {
+        fill: #273142 !important;
+        stroke: #3a475e !important;
+    }
+
+    ${D} .chart-wrapper svg path[stroke="#dddddd"] {
+        stroke: #3a475e !important;
+    }
+
+    ${D} .chart-wrapper svg pattern rect[fill="#cccccc"] {
+        fill: #39465c !important;
+    }
+
+    ${D} .chart-wrapper svg pattern g[stroke="#f5f5f5"] {
+        stroke: #273142 !important;
+    }
+
+    ${D} .chart-wrapper svg text[stroke="#ffffff"] {
+        stroke: var(--hero-dm-surface) !important;
+        fill: var(--hero-dm-surface) !important;
+    }
+
+    ${D} .chart-wrapper svg text[fill="#000000"][stroke="none"] {
+        fill: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} div.google-visualization-tooltip {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} div.google-visualization-tooltip span,
+    ${D} div.google-visualization-tooltip li {
+        color: var(--hero-dm-text) !important;
+    }
+
+    /* Графики Chart.js (#w0, #w1) и их тултипы */
+    ${D} .chart-box .chart-wrapper canvas.chartjs-render-monitor {
+        filter: invert(0.88) hue-rotate(180deg) brightness(1.12);
+    }
+
+    ${D} .chartjs-tooltip {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .chartjs-tooltip.bottom-arrow::before {
+        background: var(--hero-dm-surface-alt) !important;
+        border-right: 1px solid var(--hero-dm-border);
+        border-bottom: 1px solid var(--hero-dm-border);
+    }
+
+    ${D} .chartjs-tooltip .tooltip-row p {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .chartjs-tooltip .tooltip-row .tooltip-value {
+        color: var(--hero-dm-text) !important;
+    }
+
+    /* Информация по общежитиям (/ru/dormitory/*) и календарь Angular Material */
+    ${D} .dormitory-analytics__left,
+    ${D} .dormitory-analytics__center,
+    ${D} .dormitory-analytics__right {
+        background: var(--hero-dm-surface) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .list-dormitory__header {
+        background: var(--hero-dm-surface) !important;
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} app-list-dormitory .default-form-list-d .positions-calendar .calendar-input-custom,
+    ${D} .calendar-customize .positions-calendar .calendar-input-custom {
+        background: var(--hero-dm-input-bg) !important;
+        color: var(--hero-dm-text) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+    }
+
+    ${D} .positions-calendar .calendar-input-custom:hover {
+        border-color: #465772 !important;
+        box-shadow: none !important;
+    }
+
+    ${D} .positions-calendar .position-btn-calendar svg path {
+        fill: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .positions-calendar .position-btn-calendar:hover svg path {
+        fill: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .list-dormitory__list {
+        background: var(--hero-dm-surface) !important;
+        scrollbar-color: #3a4659 #151921;
+    }
+
+    ${D} .list-dormitory__list .list-name {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text) !important;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+        border-bottom: 1px solid var(--hero-dm-border) !important;
+    }
+
+    ${D} .list-dormitory__list .list-item-d {
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .list-dormitory__list .list-item-d:hover {
+        background: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .list-dormitory__list .list-item-d.active-item {
+        background: rgba(45, 103, 196, 0.25) !important;
+    }
+
+    ${D} .list-dormitory__list .list-item-d__nane,
+    ${D} .list-dormitory__list .list-item-d__count .__count-seats {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .list-dormitory__list .list-item-d__count .__count-img {
+        filter: brightness(0) invert(0.8);
+    }
+
+    ${D} .info-dormitory__header {
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .info-dormitory__header .__header-name,
+    ${D} .info-dormitory .empty_room__text,
+    ${D} .info-dormitory .no-data__text {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .info-dormitory__header .__header-info .-info-busy {
+        background: rgba(209, 65, 36, 0.16) !important;
+        color: #ff8a75 !important;
+    }
+
+    ${D} .info-dormitory__header .__header-info .-info-reserved {
+        background: rgba(255, 181, 0, 0.16) !important;
+        color: #ffd166 !important;
+    }
+
+    ${D} .info-dormitory__header .__header-info .-info-free {
+        background: rgba(120, 170, 0, 0.18) !important;
+        color: #9be9a8 !important;
+    }
+
+    ${D} .info-dormitory__floor .__floor-item {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .info-dormitory__floor .__floor-item:hover {
+        background: var(--hero-dm-surface-hover) !important;
+        border-color: #465772 !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .info-dormitory__floor .__floor-item.active-floor {
+        background: var(--hero-dm-accent) !important;
+        border-color: var(--hero-dm-accent) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .info-dormitory .progress-bar-d {
+        background-color: var(--hero-dm-surface-alt) !important;
+    }
+
+    ${D} .info-dormitory .__progress-bar-name .bar-name-f {
+        color: #86d947 !important;
+    }
+
+    ${D} .info-dormitory-content__list-room,
+    ${D} .info-dormitory-content__list-room .__list-room-content {
+        scrollbar-color: #3a4659 #151921;
+    }
+
+    ${D} .info-dormitory .__list-room-content .__list-room-item {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .info-dormitory .__list-room-content .__list-room-item:hover {
+        background: var(--hero-dm-surface-hover) !important;
+        border-color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .info-dormitory .__list-room-content .__list-room-item.active-room {
+        background: rgba(45, 103, 196, 0.24) !important;
+        border-color: var(--hero-dm-link) !important;
+        box-shadow: 0 0 0 1px rgba(110, 168, 254, 0.4), 0 6px 16px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    ${D} .info-dormitory .__list-room-content .__list-room-item .room-name span {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .info-dormitory .__list-room-content .__list-room-item .room-place .room-place-item .place-num {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .info-dormitory .__list-room-content .__list-room-item .room-place .room-place-item .place-busy {
+        background: rgba(209, 65, 36, 0.32) !important;
+        border-color: #e05a3f !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .info-dormitory .__list-room-content .__list-room-item .room-place .room-place-item .place-reserved {
+        background: rgba(255, 181, 0, 0.28) !important;
+        border-color: #ffb500 !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .info-dormitory .__list-room-content .__list-room-item .room-place .room-place-item .place-free {
+        background: rgba(120, 170, 0, 0.28) !important;
+        border-color: #78aa00 !important;
+    }
+
+    ${D} .users-room__header {
+        color: var(--hero-dm-text) !important;
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .users-room__list .list-user {
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .users-room__list .list-user .users-place-free {
+        color: #9be9a8 !important;
+    }
+
+    ${D} .users-room__list .list-user .users-place-busy {
+        color: #ff8a75 !important;
+    }
+
+    ${D} .users-room__list .list-user .users-place-reserved {
+        color: #ffd166 !important;
+    }
+
+    ${D} .users-room__no-users .no-users-text {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .tooltip-text-dormitory,
+    ${D} .tooltip-text-dormitory .mdc-tooltip__surface {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content {
+        background-color: var(--hero-dm-surface) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar .mat-calendar-header {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-table-header,
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-table-header th,
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-table-header th span,
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-body-label {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-table-header-divider::after {
+        background: var(--hero-dm-border) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-body-active {
+        background-color: transparent !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-body-cell .mat-calendar-body-cell-content {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-body-cell .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+        background: var(--hero-dm-surface-hover) !important;
+        border: 1px solid var(--hero-dm-link) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-body-selected {
+        background-color: var(--hero-dm-accent) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-mdc-button,
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-mdc-icon-button {
+        background: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-arrow {
+        fill: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-previous-button::after,
+    ${D} .cdk-overlay-pane .mat-datepicker-content .mat-calendar-next-button::after {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .cdk-overlay-pane .mat-calendar-body-in-range::before {
+        background: rgba(45, 103, 196, 0.22) !important;
+    }
+
+    ${D} .multi-calendar,
+    ${D} .mat-date-range-input-container {
+        background: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
     }
 }
 `;
