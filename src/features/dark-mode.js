@@ -635,14 +635,58 @@ function buildStyles() {
     ${D} .page-content .select2-container--default .select2-selection,
     ${D} .page-content .select2-container--bootstrap .select2-selection,
     ${D} .page-content .select2-container--krajee .select2-selection,
+    ${D} .page-content .select2-container--krajee-bs3 .select2-selection,
     ${D} .page-content .select2-container--material .select2-selection,
     ${D} .modal .select2-container--default .select2-selection,
     ${D} .modal .select2-container--bootstrap .select2-selection,
     ${D} .modal .select2-container--krajee .select2-selection,
+    ${D} .modal .select2-container--krajee-bs3 .select2-selection,
     ${D} .modal .select2-container--material .select2-selection {
         background-color: var(--hero-dm-input-bg) !important;
         color: var(--hero-dm-text) !important;
         border: 1px solid var(--hero-dm-border) !important;
+    }
+
+    ${D} .select2-container--krajee-bs3 .select2-selection--multiple .select2-search--inline .select2-search__field,
+    ${D} .select2-container--krajee .select2-selection--multiple .select2-search--inline .select2-search__field,
+    ${D} .select2-container--default .select2-selection--multiple .select2-search--inline .select2-search__field,
+    ${D} .select2-container--bootstrap .select2-selection--multiple .select2-search--inline .select2-search__field {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .select2-container--krajee-bs3 .select2-selection--multiple .select2-selection__choice,
+    ${D} .select2-container--krajee .select2-selection--multiple .select2-selection__choice,
+    ${D} .select2-container--default .select2-selection--multiple .select2-selection__choice,
+    ${D} .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice,
+    ${D} .quiz-index .select2-container--krajee .select2-selection--multiple .select2-selection__choice,
+    ${D} .quiz-index .select2-container--krajee-bs3 .select2-selection--multiple .select2-selection__choice {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .select2-container--krajee-bs3 .select2-selection--multiple .select2-selection__choice__remove,
+    ${D} .select2-container--krajee .select2-selection--multiple .select2-selection__choice__remove,
+    ${D} .select2-container--default .select2-selection--multiple .select2-selection__choice__remove,
+    ${D} .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice__remove,
+    ${D} .select2-container--krajee-bs3 .select2-selection__clear {
+        color: var(--hero-dm-text-muted) !important;
+        text-shadow: none !important;
+    }
+
+    ${D} .select2-container--krajee-bs3 .select2-selection--multiple .select2-selection__choice__remove:hover,
+    ${D} .select2-container--krajee .select2-selection--multiple .select2-selection__choice__remove:hover,
+    ${D} .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover,
+    ${D} .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice__remove:hover,
+    ${D} .select2-container--krajee-bs3 .select2-selection__clear:hover {
+        color: #ff8a80 !important;
+    }
+
+    ${D} .select2-container--krajee-bs3 .select2-selection--single .select2-selection__arrow {
+        border-left-color: var(--hero-dm-border) !important;
     }
 
     ${D} .page-content .select2-selection__rendered,
@@ -672,14 +716,41 @@ function buildStyles() {
         border-color: var(--hero-dm-border) !important;
     }
 
-    ${D} .select2-results__option {
+    ${D} .select2-container--krajee-bs3 .select2-search--dropdown .select2-search__field {
+        background-image: none !important;
+        background-color: var(--hero-dm-input-bg) !important;
         color: var(--hero-dm-text) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .select2-results__option,
+    ${D} .select2-container--krajee-bs3 li.select2-results__option,
+    ${D} .select2-container--krajee-bs3 .select2-results__option[aria-selected] {
+        background-color: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .select2-container--krajee-bs3 .select2-results__group {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-secondary) !important;
+        border-color: var(--hero-dm-border) !important;
+        text-shadow: none !important;
+    }
+
+    ${D} .select2-container--krajee-bs3 .select2-results__option[aria-disabled="true"],
+    ${D} .select2-container--krajee-bs3 .select2-results__option.loading-results,
+    ${D} .select2-container--krajee-bs3 .load-more {
+        background-color: var(--hero-dm-surface) !important;
+        background-image: none !important;
+        color: var(--hero-dm-text-muted) !important;
     }
 
     ${D} .select2-container--default .select2-results__option[aria-selected="true"],
     ${D} .select2-container--material .select2-results__option[aria-selected="true"],
     ${D} .select2-container--bootstrap .select2-results__option[aria-selected="true"],
-    ${D} .select2-container--krajee .select2-results__option[aria-selected="true"] {
+    ${D} .select2-container--krajee .select2-results__option[aria-selected="true"],
+    ${D} .select2-container--krajee-bs3 .select2-results__option[aria-selected="true"],
+    ${D} .select2-container--krajee-bs3 .select2-results__option.select2-results__option--selected {
         background-color: var(--hero-dm-surface-alt) !important;
         background-image: none !important;
         color: var(--hero-dm-link) !important;
@@ -687,6 +758,7 @@ function buildStyles() {
 
     ${D} .select2-container .select2-results__option--highlighted[aria-selected],
     ${D} .select2-container .select2-results__option--highlighted,
+    ${D} .select2-container--krajee-bs3 .select2-results__option--highlighted[aria-selected],
     ${D} .customSelectPage .select2-dropdown .select2-results ul li.select2-results__option--highlighted,
     ${D} .options li:hover {
         background-color: var(--hero-dm-accent) !important;
@@ -3740,6 +3812,101 @@ function buildStyles() {
         background: var(--hero-dm-input-bg) !important;
         border-color: var(--hero-dm-border) !important;
         color: var(--hero-dm-text) !important;
+    }
+
+    /* Экзаменационное тестирование (/ru/quiz-exam/*) и .invo-filter-wrap */
+    ${D} .quiz-index-hidden-filter .quiz-left-filter,
+    ${D} .quiz-index-hidden-filter .quiz-left-content {
+        background: transparent !important;
+    }
+
+    ${D} .quiz-type-search {
+        border: 1px solid var(--hero-dm-border) !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    ${D} .quiz-index .form-group {
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .quiz-index .form-group.filter-btn,
+    ${D} .quiz-index .form-group.filter-btn:hover,
+    ${D} .quiz-index .form-group.filter-btn.active {
+        background: transparent !important;
+        border: none !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .quiz-index .filter-btn .create-btn.search {
+        background-color: var(--hero-dm-accent) !important;
+        border-color: var(--hero-dm-accent) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .quiz-index .filter-btn .create-btn.search:hover,
+    ${D} .quiz-index .filter-btn .create-btn.search:focus {
+        background-color: var(--hero-dm-accent-hover) !important;
+        border-color: var(--hero-dm-accent-hover) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .quiz-index-content .quiz-left-filter-visual {
+        border: 1px solid var(--hero-dm-border) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    ${D} .quiz-index-content .quiz-left-filter-visual:hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+        box-shadow: 0 0 0 2px var(--hero-dm-link) !important;
+    }
+
+    ${D} .quiz-index-content .quiz-left-filter-visual .icon-options,
+    ${D} .quiz-index-content .quiz-left-filter .quiz-left-filter-hidden .icon-close {
+        filter: brightness(0) invert(0.82);
+    }
+
+    ${D} .invo-filter-wrap {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .invo-filter-wrap > span {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .invo-filter-wrap > i {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .invo-filter-wrap > button {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .invo-filter-wrap > .filter-result-column > input {
+        background-color: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .quiz-question-block .quiz-question-first-row {
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .quiz-question-block .question-description .quiz-question-text,
+    ${D} .quiz-question-block .question-text,
+    ${D} .quiz-question-block .question-text-description {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .quiz-question-block .number-of-points .number-of-points-text {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .quiz-question-block .number-of-points .points-for-answer {
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text-secondary) !important;
     }
 }
 `;
