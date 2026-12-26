@@ -1,6 +1,6 @@
 {
   "name": "hero-study-navigation-plus",
-  "version": "1.11.3",
+  "version": "1.11.4",
   "private": true,
   "description": "Userscript Hero.Study навигация+ для Tampermonkey / Violentmonkey",
   "type": "module",
