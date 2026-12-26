@@ -10,16 +10,9 @@ export const USERSCRIPT_META = {
     version: pkg.version,
     author: 'Steam-G',
     description:
-        'Добавляет кнопки с иконками, стилизация, всплывающие подсказки сверху, транслитерацию ФИО, быстрые и ускоренные каскадные кнопки рейтингов, быстрый переход в транскриптах и компактную таблицу ведомости',
-    match: [
-        'https://admin.aogu.hero.study/ru/learner*',
-        'https://admin.aogu.hero.study/ru/diplom/*',
-        'https://admin.aogu.hero.study/ru/graduate/*',
-        'https://admin.aogu.hero.study/ru/sync-data/view*',
-        'https://admin.aogu.hero.study/*/subject/view-content/*',
-        'https://admin.aogu.hero.study/ru/transcript*',
-        'https://admin.aogu.hero.study/*/gradebook/*',
-    ],
+        'Добавляет кнопки с иконками, стилизация, всплывающие подсказки сверху, транслитерацию ФИО, быстрые и ускоренные каскадные кнопки рейтингов, быстрый переход в транскриптах, компактную таблицу ведомости и ночной режим',
+    match: ['https://admin.aogu.hero.study/*'],
+    'run-at': 'document-start',
     grant: ['GM_addStyle', 'GM_notification'],
 };
 

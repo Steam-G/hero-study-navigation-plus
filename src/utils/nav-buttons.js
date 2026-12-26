@@ -51,10 +51,12 @@ export function createButtons(studentId, containerElement, buttons) {
     buttons.forEach(({ label, url, icon }) => {
         const button = document.createElement('a');
         button.href = url(studentId);
+        button.className = 'hero-nav-btn';
         button.innerText = icon;
         button.style.cssText = BUTTON_STYLE;
 
         const tooltip = document.createElement('span');
+        tooltip.className = 'hero-nav-tooltip';
         tooltip.textContent = label;
         tooltip.style.cssText = TOOLTIP_STYLE;
         button.appendChild(tooltip);

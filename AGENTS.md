@@ -9,7 +9,8 @@
 
 ## Карта модулей
 
-- `src/main.js` — точка входа: подключает фичи по `window.location.href` / `window.location.pathname` и инициализирует debug-мост.
+- `src/main.js` — точка входа: сразу запускает ночной режим (`document-start`), а остальные фичи и debug-мост подключает после готовности DOM.
+- `src/features/dark-mode.js` — ночной режим на всех страницах `admin.aogu.hero.study/*` (кроме `/print` и `@media print`) с переключателем в шапке выдвижного меню.
 - `src/features/diplom-print.js` — стили переноса текста для `/ru/diplom/print`.
 - `src/features/navigation.js` — кнопки быстрого перехода рядом с `<h1>` на страницах `/ru/learner/*`, `/ru/diplom/*`, `/ru/graduate/*`, `/ru/sync-data/view`.
 - `src/features/graduate-form.js` — транслитерация «Имя En» / «Фамилия En» и генерация email на `/ru/graduate/update`.

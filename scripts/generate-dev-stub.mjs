@@ -14,12 +14,8 @@ const fileUrl = normalizedPath.startsWith('/') ? `file://${normalizedPath}` : `f
 const devStub = `// ==UserScript==
 // @name        Hero.Study навигация+ [DEV local]
 // @namespace   Violentmonkey Scripts
-// @match       https://admin.aogu.hero.study/ru/learner*
-// @match       https://admin.aogu.hero.study/ru/diplom/*
-// @match       https://admin.aogu.hero.study/ru/graduate/*
-// @match       https://admin.aogu.hero.study/ru/sync-data/view*
-// @match       https://admin.aogu.hero.study/*/subject/view-content/*
-// @match       https://admin.aogu.hero.study/ru/transcript*
+// @match       https://admin.aogu.hero.study/*
+// @run-at      document-start
 // @grant       GM_addStyle
 // @grant       GM_notification
 // @version     ${pkg.version}
