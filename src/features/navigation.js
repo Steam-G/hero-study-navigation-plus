@@ -85,5 +85,23 @@ export function initNavigation(path) {
         return ['navigation:sync-data-view'];
     }
 
+    if (/\/individual-education-plan\/(?:view(?:-[a-z-]+)?|\d+)(?:\/|$)/i.test(path)) {
+        waitForElement('.individual-education-plan-view .content-page-navigations h1', (headerElement) => {
+            const learnerLink = document.querySelector('.individual-education-plan-view table.detail-view a[href*="/learner/"]');
+            const href = learnerLink?.getAttribute('href') || '';
+            const match = href.match(/\/learner\/(?:view\?id=)?(\d+)/);
+            const learnerId = match ? match[1] : null;
+            if (!learnerId) return;
+
+            const langMatch = path.match(/^\/(ru|kk|en)(?:\/|$)/i);
+            const lang = langMatch ? langMatch[1].toLowerCase() : 'ru';
+
+            createButtons(learnerId, headerElement, [
+                { label: 'Транскрипт', url: id => `/${lang}/transcript/${id}`, icon: '📄' }
+            ]);
+        });
+        return ['navigation:iup-view'];
+    }
+
     return [];
 }

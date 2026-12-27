@@ -18,6 +18,7 @@
 - `src/features/transcript.js` — кнопки перехода к массовой регистрации в таблице транскрипта `/ru/transcript/*` (`semesterMap`).
 - `src/features/sync-watcher.js` — автоотслеживание статуса синхронизации ЕПВО на `/ru/sync-data/view`.
 - `src/features/gradebook.js` — компактная таблица ведомости (`/*/gradebook/*`), sticky-закрепление ФИО и чекбоксов, скрытие пустых фильтров, переключатель режима, выбор строк со статусом «Ожидание» и подсветка недопуска (РД < 50).
+- `src/features/iup-view.js` — компактный вид страницы ИУП (`/*/individual-education-plan/view`), карточка основной информации в 2 столбца, сжатие ширин столбцов и читаемость таблицы дисциплин со sticky-закреплением, а также сетка сворачиваемых дополнительных разделов.
 - `src/utils/gm.js` — безопасные обертки над `GM_addStyle` и `GM_notification`.
 - `src/utils/dom.js` — `waitForElement` (`MutationObserver`) и `findInputByLabel`.
 - `src/utils/translit.js` — транслитерация кириллицы (RU + KZ) в латиницу и `attachTranslitButton`.

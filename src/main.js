@@ -2,6 +2,7 @@ import { initDarkMode } from './features/dark-mode.js';
 import { initDiplomPrint } from './features/diplom-print.js';
 import { initFastRatings } from './features/fast-ratings.js';
 import { initGradebookCompact } from './features/gradebook.js';
+import { initIupCompact } from './features/iup-view.js';
 import { initNavigation } from './features/navigation.js';
 import { initSyncDataWatcher } from './features/sync-watcher.js';
 import { initTranscriptButtons } from './features/transcript.js';
@@ -43,6 +44,10 @@ onDomReady(() => {
 
     if (initGradebookCompact(path)) {
         activeFeatures.push('gradebook');
+    }
+
+    if (initIupCompact(path)) {
+        activeFeatures.push('iup-view');
     }
 
     initDebugBridge(__SCRIPT_VERSION__, activeFeatures);

@@ -1219,6 +1219,195 @@ function buildStyles() {
         color: #ff7b72 !important;
     }
 
+    /* Элементы нашего userscript: страница ИУП */
+    ${D} #hero-iup-compact-toggle {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    ${D} #hero-iup-compact-toggle:hover {
+        border-color: #4b83e0 !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} #hero-iup-compact-toggle.is-active {
+        background: var(--hero-dm-accent) !important;
+        border-color: var(--hero-dm-accent) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} #hero-iup-compact-toggle.is-active:hover {
+        background: var(--hero-dm-accent-hover) !important;
+        border-color: var(--hero-dm-accent-hover) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr {
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-iup-col="left"] {
+        border-left-color: var(--hero-dm-border) !important;
+        border-right-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-iup-col="right"] {
+        border-right-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-iup-first="1"] {
+        border-top-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-iup-last="1"] {
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr > th {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-secondary) !important;
+        border-right-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr > td {
+        background-color: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    @media (max-width: 1100px) {
+        ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-iup-col="right"] {
+            border-left-color: var(--hero-dm-border) !important;
+        }
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-status-badge.is-active {
+        background: rgba(46, 160, 67, 0.2) !important;
+        border-color: rgba(63, 185, 80, 0.45) !important;
+        color: #7ee787 !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-status-badge.is-muted {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr > td.hero-iup-sign-no {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr > td.hero-iup-sign-yes {
+        color: #7ee787 !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .viewTableWrapper > table.detail-view > tbody > tr > td.hero-iup-cell-credits {
+        color: #9ec5fe !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-main-header .hero-iup-main-title,
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-extra-toolbar .hero-iup-extra-title {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-extra-toolbar .hero-iup-extra-summary {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} #hero-iup-toggle-all-extra {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} #hero-iup-toggle-all-extra:hover {
+        border-color: #4b83e0 !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-extra-grid > div {
+        background: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-acc-header {
+        background: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-acc-header:hover {
+        background: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-extra-grid > div[data-hero-expanded="1"] > .hero-iup-acc-header {
+        background: var(--hero-dm-surface-alt) !important;
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-acc-chevron {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-acc-count.is-empty {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-acc-count.is-filled {
+        background: rgba(45, 103, 196, 0.28) !important;
+        border-color: rgba(110, 168, 254, 0.45) !important;
+        color: #9ec5fe !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .container-table table thead tr:first-child th,
+    ${D} .individual-education-plan-view.hero-iup-compact .container-table table tbody tr td {
+        border-right-color: var(--hero-dm-border-subtle) !important;
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .container-table table thead tr:first-child th,
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table thead th[data-hero-col="selection"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table thead th[data-hero-col="id"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table thead th[data-hero-col="name"] {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .container-table table tbody tr,
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr td[data-hero-col="selection"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr td[data-hero-col="id"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr td[data-hero-col="name"] {
+        background-color: var(--hero-dm-surface) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .container-table table tbody tr:nth-child(even),
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr:nth-child(even) td[data-hero-col="selection"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr:nth-child(even) td[data-hero-col="id"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr:nth-child(even) td[data-hero-col="name"] {
+        background-color: #1f2632 !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .container-table table tbody tr:hover,
+    ${D} .individual-education-plan-view.hero-iup-compact .container-table table tbody tr:hover td,
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr:hover td[data-hero-col="selection"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr:hover td[data-hero-col="id"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table tbody tr:hover td[data-hero-col="name"] {
+        background-color: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table th[data-hero-col="name"],
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table.hero-iup-has-hscroll table td[data-hero-col="name"] {
+        box-shadow: 2px 0 6px -1px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .subject-index .container-table table [data-hero-col="lecture"] .pps-type {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .individual-education-plan-view.hero-iup-compact .hero-iup-extra-grid .no-information-table-grid {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
     /* Элементы нашего userscript: кнопки навигации */
     ${D} .hero-nav-btn {
         background: var(--hero-dm-surface-alt) !important;
