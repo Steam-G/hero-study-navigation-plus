@@ -13,6 +13,11 @@ const WAIT_BTN_ID = 'hero-gb-select-waiting';
 const WAIT_WRAP_CLASS = 'hero-gb-wait-wrap';
 const RD_FAIL_CLASS = 'hero-gb-rd-fail';
 const RD_PASS_THRESHOLD = 50;
+const ABSENT_ZERO_BTN_ID = 'hero-gb-fill-absent-zero';
+const MARK_FILLED_CLASS = 'hero-gb-mark-filled';
+const FILL_STEP_DELAY_MS = 150;
+const FILL_HIGHLIGHT_MS = 2500;
+const FILL_DONE_BADGE_MS = 2000;
 
 const KNOWN_COLUMNS = new Set([
     'selection',
@@ -187,6 +192,54 @@ function buildStyles() {
     opacity: 0.45;
     cursor: not-allowed;
     pointer-events: auto;
+}
+
+/* Кнопка заполнения 0 для отсутствующих с РД ≥ 50 и пустой оценкой */
+#${ABSENT_ZERO_BTN_ID} {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 1px solid #c9563c;
+    background: #ffffff;
+    color: #b83b20;
+    font: 600 11px/1 SFProDisplay, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    vertical-align: middle;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#${ABSENT_ZERO_BTN_ID}:hover:not(:disabled) {
+    background: #d14124;
+    border-color: #d14124;
+    color: #ffffff;
+}
+
+#${ABSENT_ZERO_BTN_ID}.is-done {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: #ffffff;
+}
+
+#${ABSENT_ZERO_BTN_ID}.is-done:hover:not(:disabled) {
+    background: #256628;
+    border-color: #256628;
+    color: #ffffff;
+}
+
+#${ABSENT_ZERO_BTN_ID}:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: auto;
+}
+
+.gradebook-view input[name="mark"].${MARK_FILLED_CLASS} {
+    border-color: #2e7d32 !important;
+    background-color: #edf7ed !important;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2) !important;
 }
 
 /* Базовая компактная геометрия таблицы */
@@ -630,6 +683,49 @@ function tagColumns(view) {
     return { mappedColumns: columnMap, hasEmptyFilters, rdFailCount: rdResult.failCount, changed };
 }
 
+function parseRdCell(rdCell) {
+    const raw = (rdCell?.textContent || '').replace(/\s+/g, ' ').trim();
+    const isMissing = raw === '' || raw === '-' || raw === '—' || raw === '–';
+    const value = isMissing ? NaN : Number(raw.replace(',', '.'));
+    const isPass = !isMissing && Number.isFinite(value) && value >= RD_PASS_THRESHOLD;
+    const isFail = isMissing || (Number.isFinite(value) && value < RD_PASS_THRESHOLD);
+    return { isMissing, value, isPass, isFail };
+}
+
+function getAbsentZeroTargets(view) {
+    const mainTable = view.querySelector('#model-grid table:not(.fixed)');
+    const hasRdColumn = !!mainTable?.querySelector('thead [data-hero-col="rd"]');
+    if (!hasRdColumn) {
+        return { hasRdColumn: false, targets: [] };
+    }
+
+    const targets = [];
+    mainTable.querySelectorAll('tbody tr').forEach(tr => {
+        const badge = tr.querySelector('.scoring_status_container');
+        const hasAbsentClass = !!badge && badge.classList.contains('scoring_status_3');
+        const badgeText = (badge?.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        const isAbsent = hasAbsentClass || badgeText === 'отсутствовал';
+        if (!isAbsent) return;
+
+        const rdInfo = parseRdCell(tr.querySelector('td[data-hero-col="rd"]'));
+        if (!rdInfo.isPass) return;
+
+        const input = tr.querySelector(
+            'td[data-hero-col="mark"] input[name="mark"], td.change-status input[name="mark"], input[name="mark"]'
+        );
+        if (!input || input.disabled || input.readOnly) return;
+        if ((input.value || '').trim() !== '') return;
+
+        targets.push({ row: tr, input });
+    });
+
+    return { hasRdColumn: true, targets };
+}
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 function markRdFailRows(mainTable, columnMap) {
     const hasRdColumn = columnMap.includes('rd') || !!mainTable.querySelector('thead [data-hero-col="rd"]');
     let failCount = 0;
@@ -645,10 +741,7 @@ function markRdFailRows(mainTable, columnMap) {
             return;
         }
 
-        const raw = (rdCell.textContent || '').replace(/\s+/g, ' ').trim();
-        const isMissing = raw === '' || raw === '-' || raw === '—' || raw === '–';
-        const parsed = isMissing ? NaN : Number(raw.replace(',', '.'));
-        const isFail = isMissing || (Number.isFinite(parsed) && parsed < RD_PASS_THRESHOLD);
+        const { isMissing, isFail } = parseRdCell(rdCell);
 
         if (isFail !== tr.classList.contains(RD_FAIL_CLASS)) {
             tr.classList.toggle(RD_FAIL_CLASS, isFail);
@@ -738,6 +831,9 @@ export function initGradebookCompact(path) {
     let observer = null;
     let rafId = 0;
     let selectionListenersBound = false;
+    let isFillingAbsentZero = false;
+    let fillDoneTimer = 0;
+    let fillDoneCount = 0;
 
     function updateToggleButton(btn) {
         btn.classList.toggle('is-active', compact);
@@ -828,6 +924,129 @@ export function initGradebookCompact(path) {
         updateWaitingButton(view);
     }
 
+    function updateAbsentZeroButton(view) {
+        const btn = document.getElementById(ABSENT_ZERO_BTN_ID);
+        if (!btn) return;
+        if (isFillingAbsentZero) return;
+
+        if (fillDoneTimer) {
+            btn.disabled = true;
+            btn.classList.add('is-done');
+            btn.textContent = `Готово: ${fillDoneCount}`;
+            btn.title = `Проставлен 0 для ${fillDoneCount} отсутствующих студентов`;
+            return;
+        }
+
+        const { targets } = getAbsentZeroTargets(view);
+        const count = targets.length;
+
+        btn.disabled = count === 0;
+        btn.classList.remove('is-done');
+        btn.textContent = count > 0 ? `Поставить 0 (${count})` : 'Поставить 0';
+        btn.title =
+            count > 0
+                ? `Проставить оценку 0 для отсутствующих с РД ≥ 50 и пустой ячейкой (${count})`
+                : 'Нет отсутствующих с РД ≥ 50 и пустой оценкой';
+    }
+
+    async function runFillAbsentZero(view) {
+        if (isFillingAbsentZero) return;
+
+        const { hasRdColumn, targets } = getAbsentZeroTargets(view);
+        if (!hasRdColumn || targets.length === 0) return;
+
+        const confirmed = window.confirm(
+            `Проставить оценку 0 для ${targets.length} отсутствующих студентов с РД ≥ 50 и пустой ячейкой оценки?`
+        );
+        if (!confirmed) return;
+
+        const btn = document.getElementById(ABSENT_ZERO_BTN_ID);
+        clearTimeout(fillDoneTimer);
+        fillDoneTimer = 0;
+        isFillingAbsentZero = true;
+
+        if (btn) {
+            btn.disabled = true;
+            btn.classList.remove('is-done');
+        }
+
+        let filled = 0;
+        try {
+            for (let i = 0; i < targets.length; i++) {
+                const { input } = targets[i];
+                if (!input.isConnected || input.disabled || input.readOnly) continue;
+                if ((input.value || '').trim() !== '') continue;
+
+                if (btn) {
+                    btn.textContent = `Заполняю ${i + 1}/${targets.length}...`;
+                }
+
+                input.value = '0';
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+
+                input.classList.add(MARK_FILLED_CLASS);
+                setTimeout(() => {
+                    input.classList.remove(MARK_FILLED_CLASS);
+                }, FILL_HIGHLIGHT_MS);
+
+                filled++;
+
+                if (i < targets.length - 1) {
+                    await sleep(FILL_STEP_DELAY_MS);
+                }
+            }
+        } finally {
+            isFillingAbsentZero = false;
+            if (filled > 0) {
+                fillDoneCount = filled;
+                fillDoneTimer = setTimeout(() => {
+                    fillDoneTimer = 0;
+                    updateAbsentZeroButton(view);
+                }, FILL_DONE_BADGE_MS);
+            }
+            updateAbsentZeroButton(view);
+        }
+    }
+
+    function ensureAbsentZeroButton(view) {
+        const { hasRdColumn } = getAbsentZeroTargets(view);
+        let btn = document.getElementById(ABSENT_ZERO_BTN_ID);
+
+        if (!hasRdColumn) {
+            if (btn) btn.remove();
+            return;
+        }
+
+        const absentStat = view.querySelector('.count-learner-info i.statusCount[data-id="3"]');
+        const statsRow = view.querySelector('.count-learner-info');
+        const navGroup = view.querySelector('.nav-btn-group');
+
+        if (!btn) {
+            btn = document.createElement('button');
+            btn.id = ABSENT_ZERO_BTN_ID;
+            btn.type = 'button';
+            btn.addEventListener('click', () => {
+                runFillAbsentZero(view);
+            });
+        }
+
+        if (absentStat && absentStat.parentElement) {
+            absentStat.parentElement.classList.add(WAIT_WRAP_CLASS);
+            if (btn.parentElement !== absentStat.parentElement) {
+                absentStat.insertAdjacentElement('afterend', btn);
+            }
+        } else if (statsRow) {
+            if (btn.parentElement !== statsRow) {
+                statsRow.appendChild(btn);
+            }
+        } else if (navGroup && btn.parentElement !== navGroup) {
+            navGroup.appendChild(btn);
+        }
+
+        updateAbsentZeroButton(view);
+    }
+
     function bindSelectionListeners(view) {
         if (selectionListenersBound) return;
         selectionListenersBound = true;
@@ -836,14 +1055,28 @@ export function initGradebookCompact(path) {
             requestAnimationFrame(() => updateWaitingButton(view));
         };
 
+        const scheduleAbsentUpdate = () => {
+            requestAnimationFrame(() => updateAbsentZeroButton(view));
+        };
+
+        view.addEventListener('input', event => {
+            const target = event.target;
+            if (target instanceof HTMLInputElement && target.matches('input[name="mark"]')) {
+                scheduleAbsentUpdate();
+            }
+        });
+
         view.addEventListener('change', event => {
             const target = event.target;
+            if (!(target instanceof HTMLInputElement)) return;
             if (
-                target instanceof HTMLInputElement &&
-                (target.matches('input[name="selection[]"]') ||
-                    target.matches('input.select-on-check-all'))
+                target.matches('input[name="selection[]"]') ||
+                target.matches('input.select-on-check-all')
             ) {
                 scheduleBtnUpdate();
+            }
+            if (target.matches('input[name="mark"]')) {
+                scheduleAbsentUpdate();
             }
         });
 
@@ -900,6 +1133,7 @@ export function initGradebookCompact(path) {
         lastMappedColumns = mappedColumns;
         lastHasEmptyFilters = hasEmptyFilters;
         updateWaitingButton(view);
+        ensureAbsentZeroButton(view);
 
         if (changed || forceSync) {
             dispatchResizeSync();
@@ -937,6 +1171,7 @@ export function initGradebookCompact(path) {
         const container = document.querySelector('.gradebook-view .container-table');
         const mainTable = document.querySelector('.gradebook-view #model-grid table:not(.fixed)');
         const snapshot = view ? getSelectionSnapshot(view) : null;
+        const absentZero = view ? getAbsentZeroTargets(view) : null;
         const rdFailCount = mainTable ? mainTable.querySelectorAll(`tbody tr.${RD_FAIL_CLASS}`).length : null;
         return {
             compact,
@@ -944,6 +1179,7 @@ export function initGradebookCompact(path) {
             hasEmptyFilters: lastHasEmptyFilters,
             waitingCount: snapshot ? snapshot.waitingCheckboxes.length : null,
             onlyWaitingSelected: snapshot ? snapshot.isOnlyWaitingSelected : null,
+            absentZeroTargetsCount: absentZero ? absentZero.targets.length : null,
             rdFailCount,
             tableScrollWidth: container ? container.scrollWidth : null,
             containerWidth: container ? container.clientWidth : null,

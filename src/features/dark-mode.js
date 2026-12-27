@@ -554,7 +554,51 @@ function buildStyles() {
 
     ${D} .event-check-row {
         background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid #3c4d66 !important;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58) !important;
         color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .event-check-row #showRow,
+    ${D} .event-check-row #selectedRowText {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .event-check-row #selectedRow {
+        color: var(--hero-dm-link) !important;
+        font-weight: 700;
+    }
+
+    ${D} .event-check-row #showRow .icon-wrapper {
+        background-color: rgba(110, 168, 254, 0.16) !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .event-check-row #showRow .icon-wrapper:hover {
+        background-color: rgba(110, 168, 254, 0.28) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .event-check-row .create-btn:not(.delete) {
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border-color: transparent !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .event-check-row .create-btn:not(.delete):hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+        border-color: #465772 !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .event-check-row .create-btn.delete {
+        background-color: transparent !important;
+        border-color: transparent !important;
+    }
+
+    ${D} .event-check-row .create-btn.delete:hover {
+        background-color: #3d2124 !important;
+        border-color: #9b4242 !important;
     }
 
     /* Формы, поля ввода, чекбоксы, Select2, фильтры и календари */
@@ -1128,6 +1172,30 @@ function buildStyles() {
         background: var(--hero-dm-accent) !important;
         border-color: var(--hero-dm-accent) !important;
         color: #ffffff !important;
+    }
+
+    ${D} #hero-gb-fill-absent-zero {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: #8f4438 !important;
+        color: #f2a090 !important;
+    }
+
+    ${D} #hero-gb-fill-absent-zero:hover:not(:disabled) {
+        background: #b83b20 !important;
+        border-color: #d14124 !important;
+        color: #ffffff !important;
+    }
+
+    ${D} #hero-gb-fill-absent-zero.is-done {
+        background: #2e7d32 !important;
+        border-color: #2e7d32 !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .gradebook-view input[name="mark"].hero-gb-mark-filled {
+        border-color: #4caf50 !important;
+        background-color: #1c3322 !important;
+        box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.25) !important;
     }
 
     ${D} .gradebook-view.hero-gb-compact .container-table table thead tr:first-child th,
@@ -4228,6 +4296,99 @@ function buildStyles() {
     ${D} .photo-report-visual__position-icon {
         background: var(--hero-dm-surface-alt) !important;
         border: 1px solid var(--hero-dm-border) !important;
+    }
+
+    /* Акцентное выделение отмеченных чекбоксом строк (светлая и тёмная темы) */
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked),
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    html:not(.${DARK_CLASS}) table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked),
+    html:not(.${DARK_CLASS}) table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):nth-child(even):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="selection"],
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="learner_id"],
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):not(:hover):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="mark"],
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked),
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-normal,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path),
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path) .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path) .new-grid-normal {
+        background-color: #e6f0ff !important;
+    }
+
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover,
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    html:not(.${DARK_CLASS}) table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover,
+    html:not(.${DARK_CLASS}) table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td[data-hero-col="selection"],
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td[data-hero-col="learner_id"],
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked):hover,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked):hover .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked):hover .new-grid-normal,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path):hover,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path):hover .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path):hover .new-grid-normal {
+        background-color: #d9e8ff !important;
+    }
+
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    html:not(.${DARK_CLASS}) table.table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    html:not(.${DARK_CLASS}) .gradebook-view .container-table table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path) .new-grid-attach {
+        box-shadow: inset 3px 0 0 #2d67c4 !important;
+    }
+
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="learner_id"]:first-child {
+        box-shadow: inset 3px 0 0 #2d67c4, 2px 0 4px -1px rgba(25, 29, 34, 0.08) !important;
+    }
+
+    ${D} .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked),
+    ${D} .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    ${D} table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked),
+    ${D} table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):nth-child(even):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="selection"],
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="learner_id"],
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):not(:hover):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="mark"],
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked),
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-attach,
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-normal,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path),
+    ${D} .new-grid__table-t:has(svg.checkbox-item path) .new-grid-attach,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path) .new-grid-normal {
+        background-color: #1e2d45 !important;
+    }
+
+    ${D} .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover,
+    ${D} .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    ${D} table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover,
+    ${D} table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td[data-hero-col="selection"],
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td[data-hero-col="learner_id"],
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked):hover,
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked):hover .new-grid-attach,
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked):hover .new-grid-normal,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path):hover,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path):hover .new-grid-attach,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path):hover .new-grid-normal {
+        background-color: #253754 !important;
+    }
+
+    ${D} .grid-view table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    ${D} table.table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    ${D} .gradebook-view .container-table table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-attach,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path) .new-grid-attach {
+        box-shadow: inset 3px 0 0 #6ea8fe !important;
+    }
+
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="learner_id"]:first-child {
+        box-shadow: inset 3px 0 0 #6ea8fe, 2px 0 6px -1px rgba(0, 0, 0, 0.45) !important;
     }
 }
 `;

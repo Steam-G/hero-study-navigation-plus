@@ -636,7 +636,51 @@
 
     ${D} .event-check-row {
         background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid #3c4d66 !important;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58) !important;
         color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .event-check-row #showRow,
+    ${D} .event-check-row #selectedRowText {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .event-check-row #selectedRow {
+        color: var(--hero-dm-link) !important;
+        font-weight: 700;
+    }
+
+    ${D} .event-check-row #showRow .icon-wrapper {
+        background-color: rgba(110, 168, 254, 0.16) !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .event-check-row #showRow .icon-wrapper:hover {
+        background-color: rgba(110, 168, 254, 0.28) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .event-check-row .create-btn:not(.delete) {
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border-color: transparent !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .event-check-row .create-btn:not(.delete):hover {
+        background-color: var(--hero-dm-surface-hover) !important;
+        border-color: #465772 !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .event-check-row .create-btn.delete {
+        background-color: transparent !important;
+        border-color: transparent !important;
+    }
+
+    ${D} .event-check-row .create-btn.delete:hover {
+        background-color: #3d2124 !important;
+        border-color: #9b4242 !important;
     }
 
     /* Формы, поля ввода, чекбоксы, Select2, фильтры и календари */
@@ -1210,6 +1254,30 @@
         background: var(--hero-dm-accent) !important;
         border-color: var(--hero-dm-accent) !important;
         color: #ffffff !important;
+    }
+
+    ${D} #hero-gb-fill-absent-zero {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: #8f4438 !important;
+        color: #f2a090 !important;
+    }
+
+    ${D} #hero-gb-fill-absent-zero:hover:not(:disabled) {
+        background: #b83b20 !important;
+        border-color: #d14124 !important;
+        color: #ffffff !important;
+    }
+
+    ${D} #hero-gb-fill-absent-zero.is-done {
+        background: #2e7d32 !important;
+        border-color: #2e7d32 !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .gradebook-view input[name="mark"].hero-gb-mark-filled {
+        border-color: #4caf50 !important;
+        background-color: #1c3322 !important;
+        box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.25) !important;
     }
 
     ${D} .gradebook-view.hero-gb-compact .container-table table thead tr:first-child th,
@@ -4311,6 +4379,99 @@
         background: var(--hero-dm-surface-alt) !important;
         border: 1px solid var(--hero-dm-border) !important;
     }
+
+    /* Акцентное выделение отмеченных чекбоксом строк (светлая и тёмная темы) */
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked),
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    html:not(.${DARK_CLASS}) table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked),
+    html:not(.${DARK_CLASS}) table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):nth-child(even):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="selection"],
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="learner_id"],
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):not(:hover):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="mark"],
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked),
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-normal,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path),
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path) .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path) .new-grid-normal {
+        background-color: #e6f0ff !important;
+    }
+
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover,
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    html:not(.${DARK_CLASS}) table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover,
+    html:not(.${DARK_CLASS}) table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td[data-hero-col="selection"],
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td[data-hero-col="learner_id"],
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked):hover,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked):hover .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked):hover .new-grid-normal,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path):hover,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path):hover .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path):hover .new-grid-normal {
+        background-color: #d9e8ff !important;
+    }
+
+    html:not(.${DARK_CLASS}) .grid-view table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    html:not(.${DARK_CLASS}) table.table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    html:not(.${DARK_CLASS}) .gradebook-view .container-table table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-attach,
+    html:not(.${DARK_CLASS}) .new-grid__table-t:has(svg.checkbox-item path) .new-grid-attach {
+        box-shadow: inset 3px 0 0 #2d67c4 !important;
+    }
+
+    html:not(.${DARK_CLASS}) .gradebook-view.hero-gb-compact .container-table table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="learner_id"]:first-child {
+        box-shadow: inset 3px 0 0 #2d67c4, 2px 0 4px -1px rgba(25, 29, 34, 0.08) !important;
+    }
+
+    ${D} .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked),
+    ${D} .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    ${D} table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked),
+    ${D} table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):nth-child(even):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="selection"],
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="learner_id"],
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):not(:hover):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="mark"],
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked),
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-attach,
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-normal,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path),
+    ${D} .new-grid__table-t:has(svg.checkbox-item path) .new-grid-attach,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path) .new-grid-normal {
+        background-color: #1e2d45 !important;
+    }
+
+    ${D} .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover,
+    ${D} .grid-view table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    ${D} table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover,
+    ${D} table.table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td,
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td[data-hero-col="selection"],
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:not(.hero-gb-rd-fail):has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked):hover > td[data-hero-col="learner_id"],
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked):hover,
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked):hover .new-grid-attach,
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked):hover .new-grid-normal,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path):hover,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path):hover .new-grid-attach,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path):hover .new-grid-normal {
+        background-color: #253754 !important;
+    }
+
+    ${D} .grid-view table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    ${D} table.table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    ${D} .gradebook-view .container-table table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td:first-child,
+    ${D} .new-grid__table-t:has(input[type="checkbox"]:checked) .new-grid-attach,
+    ${D} .new-grid__table-t:has(svg.checkbox-item path) .new-grid-attach {
+        box-shadow: inset 3px 0 0 #6ea8fe !important;
+    }
+
+    ${D} .gradebook-view.hero-gb-compact .container-table table tbody tr:has(> td:first-child input[type="checkbox"]:checked, > td input[type="checkbox"][name="selection[]"]:checked, > td input[type="checkbox"].kv-row-checkbox:checked) > td[data-hero-col="learner_id"]:first-child {
+        box-shadow: inset 3px 0 0 #6ea8fe, 2px 0 6px -1px rgba(0, 0, 0, 0.45) !important;
+    }
 }
 `;
 	}
@@ -4687,6 +4848,11 @@
 	var WAIT_WRAP_CLASS = "hero-gb-wait-wrap";
 	var RD_FAIL_CLASS = "hero-gb-rd-fail";
 	var RD_PASS_THRESHOLD = 50;
+	var ABSENT_ZERO_BTN_ID = "hero-gb-fill-absent-zero";
+	var MARK_FILLED_CLASS = "hero-gb-mark-filled";
+	var FILL_STEP_DELAY_MS = 150;
+	var FILL_HIGHLIGHT_MS = 2500;
+	var FILL_DONE_BADGE_MS = 2e3;
 	var KNOWN_COLUMNS = new Set([
 		"selection",
 		"id",
@@ -4853,6 +5019,54 @@ ${scope} [data-hero-col="other"] {
     opacity: 0.45;
     cursor: not-allowed;
     pointer-events: auto;
+}
+
+/* Кнопка заполнения 0 для отсутствующих с РД ≥ 50 и пустой оценкой */
+#${ABSENT_ZERO_BTN_ID} {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 1px solid #c9563c;
+    background: #ffffff;
+    color: #b83b20;
+    font: 600 11px/1 SFProDisplay, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    vertical-align: middle;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#${ABSENT_ZERO_BTN_ID}:hover:not(:disabled) {
+    background: #d14124;
+    border-color: #d14124;
+    color: #ffffff;
+}
+
+#${ABSENT_ZERO_BTN_ID}.is-done {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: #ffffff;
+}
+
+#${ABSENT_ZERO_BTN_ID}.is-done:hover:not(:disabled) {
+    background: #256628;
+    border-color: #256628;
+    color: #ffffff;
+}
+
+#${ABSENT_ZERO_BTN_ID}:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: auto;
+}
+
+.gradebook-view input[name="mark"].${MARK_FILLED_CLASS} {
+    border-color: #2e7d32 !important;
+    background-color: #edf7ed !important;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2) !important;
 }
 
 /* Базовая компактная геометрия таблицы */
@@ -5255,6 +5469,46 @@ ${table} td[data-hero-col="comment_late"] a {
 			changed
 		};
 	}
+	function parseRdCell(rdCell) {
+		const raw = (rdCell?.textContent || "").replace(/\s+/g, " ").trim();
+		const isMissing = raw === "" || raw === "-" || raw === "—" || raw === "–";
+		const value = isMissing ? NaN : Number(raw.replace(",", "."));
+		return {
+			isMissing,
+			value,
+			isPass: !isMissing && Number.isFinite(value) && value >= RD_PASS_THRESHOLD,
+			isFail: isMissing || Number.isFinite(value) && value < RD_PASS_THRESHOLD
+		};
+	}
+	function getAbsentZeroTargets(view) {
+		const mainTable = view.querySelector("#model-grid table:not(.fixed)");
+		if (!!!mainTable?.querySelector("thead [data-hero-col=\"rd\"]")) return {
+			hasRdColumn: false,
+			targets: []
+		};
+		const targets = [];
+		mainTable.querySelectorAll("tbody tr").forEach((tr) => {
+			const badge = tr.querySelector(".scoring_status_container");
+			const hasAbsentClass = !!badge && badge.classList.contains("scoring_status_3");
+			const badgeText = (badge?.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+			if (!(hasAbsentClass || badgeText === "отсутствовал")) return;
+			if (!parseRdCell(tr.querySelector("td[data-hero-col=\"rd\"]")).isPass) return;
+			const input = tr.querySelector("td[data-hero-col=\"mark\"] input[name=\"mark\"], td.change-status input[name=\"mark\"], input[name=\"mark\"]");
+			if (!input || input.disabled || input.readOnly) return;
+			if ((input.value || "").trim() !== "") return;
+			targets.push({
+				row: tr,
+				input
+			});
+		});
+		return {
+			hasRdColumn: true,
+			targets
+		};
+	}
+	function sleep(ms) {
+		return new Promise((resolve) => setTimeout(resolve, ms));
+	}
 	function markRdFailRows(mainTable, columnMap) {
 		const hasRdColumn = columnMap.includes("rd") || !!mainTable.querySelector("thead [data-hero-col=\"rd\"]");
 		let failCount = 0;
@@ -5268,10 +5522,7 @@ ${table} td[data-hero-col="comment_late"] a {
 				}
 				return;
 			}
-			const raw = (rdCell.textContent || "").replace(/\s+/g, " ").trim();
-			const isMissing = raw === "" || raw === "-" || raw === "—" || raw === "–";
-			const parsed = isMissing ? NaN : Number(raw.replace(",", "."));
-			const isFail = isMissing || Number.isFinite(parsed) && parsed < RD_PASS_THRESHOLD;
+			const { isMissing, isFail } = parseRdCell(rdCell);
 			if (isFail !== tr.classList.contains(RD_FAIL_CLASS)) {
 				tr.classList.toggle(RD_FAIL_CLASS, isFail);
 				changed = true;
@@ -5337,6 +5588,9 @@ ${table} td[data-hero-col="comment_late"] a {
 		let observer = null;
 		let rafId = 0;
 		let selectionListenersBound = false;
+		let isFillingAbsentZero = false;
+		let fillDoneTimer = 0;
+		let fillDoneCount = 0;
 		function updateToggleButton(btn) {
 			btn.classList.toggle("is-active", compact);
 			btn.setAttribute("aria-pressed", String(compact));
@@ -5392,15 +5646,110 @@ ${table} td[data-hero-col="comment_late"] a {
 			} else if (navGroup && btn.parentElement !== navGroup) navGroup.appendChild(btn);
 			updateWaitingButton(view);
 		}
+		function updateAbsentZeroButton(view) {
+			const btn = document.getElementById(ABSENT_ZERO_BTN_ID);
+			if (!btn) return;
+			if (isFillingAbsentZero) return;
+			if (fillDoneTimer) {
+				btn.disabled = true;
+				btn.classList.add("is-done");
+				btn.textContent = `Готово: ${fillDoneCount}`;
+				btn.title = `Проставлен 0 для ${fillDoneCount} отсутствующих студентов`;
+				return;
+			}
+			const { targets } = getAbsentZeroTargets(view);
+			const count = targets.length;
+			btn.disabled = count === 0;
+			btn.classList.remove("is-done");
+			btn.textContent = count > 0 ? `Поставить 0 (${count})` : "Поставить 0";
+			btn.title = count > 0 ? `Проставить оценку 0 для отсутствующих с РД ≥ 50 и пустой ячейкой (${count})` : "Нет отсутствующих с РД ≥ 50 и пустой оценкой";
+		}
+		async function runFillAbsentZero(view) {
+			if (isFillingAbsentZero) return;
+			const { hasRdColumn, targets } = getAbsentZeroTargets(view);
+			if (!hasRdColumn || targets.length === 0) return;
+			if (!window.confirm(`Проставить оценку 0 для ${targets.length} отсутствующих студентов с РД ≥ 50 и пустой ячейкой оценки?`)) return;
+			const btn = document.getElementById(ABSENT_ZERO_BTN_ID);
+			clearTimeout(fillDoneTimer);
+			fillDoneTimer = 0;
+			isFillingAbsentZero = true;
+			if (btn) {
+				btn.disabled = true;
+				btn.classList.remove("is-done");
+			}
+			let filled = 0;
+			try {
+				for (let i = 0; i < targets.length; i++) {
+					const { input } = targets[i];
+					if (!input.isConnected || input.disabled || input.readOnly) continue;
+					if ((input.value || "").trim() !== "") continue;
+					if (btn) btn.textContent = `Заполняю ${i + 1}/${targets.length}...`;
+					input.value = "0";
+					input.dispatchEvent(new Event("input", { bubbles: true }));
+					input.dispatchEvent(new Event("change", { bubbles: true }));
+					input.classList.add(MARK_FILLED_CLASS);
+					setTimeout(() => {
+						input.classList.remove(MARK_FILLED_CLASS);
+					}, FILL_HIGHLIGHT_MS);
+					filled++;
+					if (i < targets.length - 1) await sleep(FILL_STEP_DELAY_MS);
+				}
+			} finally {
+				isFillingAbsentZero = false;
+				if (filled > 0) {
+					fillDoneCount = filled;
+					fillDoneTimer = setTimeout(() => {
+						fillDoneTimer = 0;
+						updateAbsentZeroButton(view);
+					}, FILL_DONE_BADGE_MS);
+				}
+				updateAbsentZeroButton(view);
+			}
+		}
+		function ensureAbsentZeroButton(view) {
+			const { hasRdColumn } = getAbsentZeroTargets(view);
+			let btn = document.getElementById(ABSENT_ZERO_BTN_ID);
+			if (!hasRdColumn) {
+				if (btn) btn.remove();
+				return;
+			}
+			const absentStat = view.querySelector(".count-learner-info i.statusCount[data-id=\"3\"]");
+			const statsRow = view.querySelector(".count-learner-info");
+			const navGroup = view.querySelector(".nav-btn-group");
+			if (!btn) {
+				btn = document.createElement("button");
+				btn.id = ABSENT_ZERO_BTN_ID;
+				btn.type = "button";
+				btn.addEventListener("click", () => {
+					runFillAbsentZero(view);
+				});
+			}
+			if (absentStat && absentStat.parentElement) {
+				absentStat.parentElement.classList.add(WAIT_WRAP_CLASS);
+				if (btn.parentElement !== absentStat.parentElement) absentStat.insertAdjacentElement("afterend", btn);
+			} else if (statsRow) {
+				if (btn.parentElement !== statsRow) statsRow.appendChild(btn);
+			} else if (navGroup && btn.parentElement !== navGroup) navGroup.appendChild(btn);
+			updateAbsentZeroButton(view);
+		}
 		function bindSelectionListeners(view) {
 			if (selectionListenersBound) return;
 			selectionListenersBound = true;
 			const scheduleBtnUpdate = () => {
 				requestAnimationFrame(() => updateWaitingButton(view));
 			};
+			const scheduleAbsentUpdate = () => {
+				requestAnimationFrame(() => updateAbsentZeroButton(view));
+			};
+			view.addEventListener("input", (event) => {
+				const target = event.target;
+				if (target instanceof HTMLInputElement && target.matches("input[name=\"mark\"]")) scheduleAbsentUpdate();
+			});
 			view.addEventListener("change", (event) => {
 				const target = event.target;
-				if (target instanceof HTMLInputElement && (target.matches("input[name=\"selection[]\"]") || target.matches("input.select-on-check-all"))) scheduleBtnUpdate();
+				if (!(target instanceof HTMLInputElement)) return;
+				if (target.matches("input[name=\"selection[]\"]") || target.matches("input.select-on-check-all")) scheduleBtnUpdate();
+				if (target.matches("input[name=\"mark\"]")) scheduleAbsentUpdate();
 			});
 			view.addEventListener("click", (event) => {
 				const target = event.target;
@@ -5442,6 +5791,7 @@ ${table} td[data-hero-col="comment_late"] a {
 			lastMappedColumns = mappedColumns;
 			lastHasEmptyFilters = hasEmptyFilters;
 			updateWaitingButton(view);
+			ensureAbsentZeroButton(view);
 			if (changed || forceSync) dispatchResizeSync$1();
 		}
 		function scheduleRefresh(view) {
@@ -5473,6 +5823,7 @@ ${table} td[data-hero-col="comment_late"] a {
 			const container = document.querySelector(".gradebook-view .container-table");
 			const mainTable = document.querySelector(".gradebook-view #model-grid table:not(.fixed)");
 			const snapshot = view ? getSelectionSnapshot(view) : null;
+			const absentZero = view ? getAbsentZeroTargets(view) : null;
 			const rdFailCount = mainTable ? mainTable.querySelectorAll(`tbody tr.${RD_FAIL_CLASS}`).length : null;
 			return {
 				compact,
@@ -5480,6 +5831,7 @@ ${table} td[data-hero-col="comment_late"] a {
 				hasEmptyFilters: lastHasEmptyFilters,
 				waitingCount: snapshot ? snapshot.waitingCheckboxes.length : null,
 				onlyWaitingSelected: snapshot ? snapshot.isOnlyWaitingSelected : null,
+				absentZeroTargetsCount: absentZero ? absentZero.targets.length : null,
 				rdFailCount,
 				tableScrollWidth: container ? container.scrollWidth : null,
 				containerWidth: container ? container.clientWidth : null,
