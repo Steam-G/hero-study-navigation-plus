@@ -4179,6 +4179,138 @@
         border-color: var(--hero-dm-border) !important;
         color: var(--hero-dm-text-secondary) !important;
     }
+
+    /* Результаты экзаменов (/ru/quiz-result/view*) и прокторинг */
+    ${D} .view-quiz-result-proctoring {
+        background: var(--hero-dm-surface) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .quiz-result-view-menu-block .customNavTabs li.active {
+        background: rgba(45, 103, 196, 0.22) !important;
+        box-shadow: inset 0 -2px 0 var(--hero-dm-link) !important;
+    }
+
+    ${D} .quiz-result-view-menu-block .customNavTabs li:hover {
+        background: var(--hero-dm-surface-hover) !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .viewTableWrapper--title::after {
+        border-bottom-color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .viewTableWrapper.not-footer.active .viewTableWrapper--title::after,
+    ${D} .viewTableWrapper.active .viewTableWrapper--title::after {
+        border-top-color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .hand-check-info {
+        background: rgba(209, 65, 36, 0.18) !important;
+        border: 1px solid rgba(209, 65, 36, 0.35) !important;
+        color: #ffb3a7 !important;
+    }
+
+    ${D} .hand-check-info span {
+        color: #ffb3a7 !important;
+    }
+
+    ${D} .resultant-testing-visual__header {
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .view-quiz-result-answer-short-header .resultant-testing-visual__header-text {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .view-quiz-result-answer-short-content {
+        border-bottom: 1px solid var(--hero-dm-border-subtle);
+    }
+
+    ${D} .view-quiz-result-answer-short-content:last-of-type {
+        border-bottom: none;
+    }
+
+    ${D} .view-quiz-result-answer-short-content .item,
+    ${D} .view-quiz-result-answer-short-content .item .text-number {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .view-quiz-result-proctoring .general-report-info__position.quiz-question-block {
+        background-color: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+    }
+
+    ${D} .select-v {
+        color: #e4ebf5 !important;
+    }
+
+    ${D} .user-answer-correct-type-3 ~ .select-v {
+        color: #7ee787 !important;
+    }
+
+    ${D} .quiz-answer-variant0 .checkbox-radio__label-3,
+    ${D} .quiz-answer-variant0 .checkbox-radio__label-3 p,
+    ${D} .quiz-answer-variant0 .checkbox-radio__label-3 span,
+    ${D} .quiz-answer-variant0 .checkbox-radio__label-2,
+    ${D} .quiz-answer-variant0 .checkbox-radio__label-2 span,
+    ${D} .quiz-answer-variant0 .checkbox-radio__label-2 p {
+        color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .user-question-correct-status-1,
+    ${D} .right__question,
+    ${D} .check-status.check-status-1 {
+        color: #86d947 !important;
+    }
+
+    ${D} .user-question-correct-status-2,
+    ${D} .wrong__question {
+        color: #ff7b72 !important;
+    }
+
+    ${D} .user-question-correct-status-3 {
+        color: #ffa657 !important;
+    }
+
+    ${D} .user-question-correct-status-4,
+    ${D} .unverified__question {
+        color: var(--hero-dm-link) !important;
+    }
+
+    ${D} .view-quiz-result-proctoring .question-text table th {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-secondary) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .view-quiz-result-proctoring .question-text table td,
+    ${D} .view-quiz-result-proctoring .question-text table td:first-child {
+        background: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .photo-report-visual__block-left-descriptions,
+    ${D} .photo-report-visual__block-right-descriptions {
+        background: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+    }
+
+    ${D} .photo-report-visual__block-left-descriptions-text,
+    ${D} .photo-report-visual__block-right-descriptions-text {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} .photo-report-visual__liner {
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .photo-report-visual__position-icon {
+        background: var(--hero-dm-surface-alt) !important;
+        border: 1px solid var(--hero-dm-border) !important;
+    }
 }
 `;
 	}
