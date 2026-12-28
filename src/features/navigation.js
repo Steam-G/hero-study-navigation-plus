@@ -1,6 +1,7 @@
 import { waitForElement } from '../utils/dom.js';
 import { createButtons } from '../utils/nav-buttons.js';
 import { initGraduateUpdateForm } from './graduate-form.js';
+import { openReferenceModal } from './reference-modal.js';
 
 // --- БЛОК 1: Кнопки навигации ---
 export function initNavigation(path) {
@@ -101,6 +102,42 @@ export function initNavigation(path) {
             ]);
         });
         return ['navigation:iup-view'];
+    }
+
+    if (/^\/(ru|kk|en)\/transcript\/(?:view|\d+)(?:\/|$)/i.test(path)) {
+        waitForElement('.page-content--wrapper .transcript-view h1', (headerElement) => {
+            const pathMatch = path.match(/^\/(ru|kk|en)\/transcript\/(\d+)(?:\/|$)/i);
+            const langMatch = path.match(/^\/(ru|kk|en)(?:\/|$)/i);
+            const lang = langMatch ? langMatch[1].toLowerCase() : 'ru';
+
+            let studentId = pathMatch ? pathMatch[2] : new URLSearchParams(window.location.search).get('id');
+            if (!studentId || isNaN(studentId)) {
+                const learnerLink = document.querySelector('.transcript-view table.detail-view a[href*="/learner/"]');
+                const m = (learnerLink?.getAttribute('href') || '').match(/\/learner\/(?:view\?id=)?(\d+)/);
+                studentId = m ? m[1] : null;
+            }
+            if (!studentId) return;
+
+            const learnerName = (headerElement.textContent || '').replace(/\s+/g, ' ').trim();
+
+            createButtons(studentId, headerElement, [
+                { label: 'ИУПы активные', url: id => `/${lang}/individual-education-plan/index?learner_id=${id}`, icon: '📋' },
+                { label: 'Диплом', url: id => `/${lang}/diplom/view?id=${id}`, icon: '🎓' },
+                {
+                    label: 'Справки',
+                    url: () => `/${lang}/reference/index`,
+                    icon: '📑',
+                    onClick: (event, id) => {
+                        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) {
+                            return;
+                        }
+                        event.preventDefault();
+                        openReferenceModal({ learnerId: id, learnerName, lang });
+                    }
+                }
+            ]);
+        });
+        return ['navigation:transcript-view'];
     }
 
     return [];

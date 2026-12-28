@@ -48,12 +48,18 @@ export function createButtons(studentId, containerElement, buttons) {
     containerElement.parentNode.insertBefore(wrapper, containerElement);
     wrapper.appendChild(containerElement);
 
-    buttons.forEach(({ label, url, icon }) => {
+    buttons.forEach(({ label, url, icon, onClick }) => {
         const button = document.createElement('a');
-        button.href = url(studentId);
+        button.href = url ? url(studentId) : '#';
         button.className = 'hero-nav-btn';
         button.innerText = icon;
         button.style.cssText = BUTTON_STYLE;
+
+        if (typeof onClick === 'function') {
+            button.addEventListener('click', (event) => {
+                onClick(event, studentId);
+            });
+        }
 
         const tooltip = document.createElement('span');
         tooltip.className = 'hero-nav-tooltip';

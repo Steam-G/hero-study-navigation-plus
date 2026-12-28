@@ -5,6 +5,7 @@ import { initGradebookCompact } from './features/gradebook.js';
 import { initIupCompact } from './features/iup-view.js';
 import { initNavigation } from './features/navigation.js';
 import { initSyncDataWatcher } from './features/sync-watcher.js';
+import { initTranscriptCompact } from './features/transcript-view.js';
 import { initTranscriptButtons } from './features/transcript.js';
 import { initDebugBridge } from './utils/debug.js';
 
@@ -48,6 +49,10 @@ onDomReady(() => {
 
     if (initIupCompact(path)) {
         activeFeatures.push('iup-view');
+    }
+
+    if (initTranscriptCompact(path)) {
+        activeFeatures.push('transcript-view');
     }
 
     initDebugBridge(__SCRIPT_VERSION__, activeFeatures);

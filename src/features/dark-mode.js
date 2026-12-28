@@ -1476,6 +1476,335 @@ function buildStyles() {
         color: var(--hero-dm-text-muted) !important;
     }
 
+    /* Элементы нашего userscript: страница транскрипта */
+    ${D} #hero-tr-compact-toggle {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    ${D} #hero-tr-compact-toggle:hover {
+        border-color: #4b83e0 !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} #hero-tr-compact-toggle.is-active {
+        background: var(--hero-dm-accent) !important;
+        border-color: var(--hero-dm-accent) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} #hero-tr-compact-toggle.is-active:hover {
+        background: var(--hero-dm-accent-hover) !important;
+        border-color: var(--hero-dm-accent-hover) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr {
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-tr-col="left"] {
+        border-left-color: var(--hero-dm-border) !important;
+        border-right-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-tr-col="right"] {
+        border-right-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-tr-first="1"] {
+        border-top-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-tr-last="1"] {
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr > th {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-secondary) !important;
+        border-right-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr > td {
+        background-color: var(--hero-dm-surface) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    @media (max-width: 1100px) {
+        ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr[data-hero-tr-col="right"] {
+            border-left-color: var(--hero-dm-border) !important;
+        }
+    }
+
+    ${D} .transcript-view.hero-tr-compact .viewTableWrapper > table.detail-view > tbody > tr > td.hero-tr-cell-gpa {
+        color: #9ec5fe !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-honors-badge.is-no {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-honors-badge.is-yes {
+        background: rgba(245, 158, 11, 0.2) !important;
+        border-color: rgba(252, 211, 77, 0.45) !important;
+        color: #fcd34d !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-main-title,
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-title {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-summary {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} #hero-tr-toggle-all-extra {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} #hero-tr-toggle-all-extra:hover {
+        border-color: #4b83e0 !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} #hero-tr-toggle-meta {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} #hero-tr-toggle-meta:hover {
+        border-color: #4b83e0 !important;
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} #hero-tr-toggle-meta.is-active {
+        background: rgba(45, 103, 196, 0.24) !important;
+        border-color: rgba(110, 168, 254, 0.5) !important;
+        color: #9ec5fe !important;
+    }
+
+    ${D} #hero-tr-toggle-meta.is-active:hover {
+        background: rgba(45, 103, 196, 0.34) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-card {
+        background: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-acc-bar {
+        background: var(--hero-dm-surface) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-acc-bar:hover {
+        background: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-card[data-hero-expanded="1"] > .hero-tr-acc-bar {
+        background: var(--hero-dm-surface-alt) !important;
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-acc-toggle {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-acc-chevron {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-count.is-empty {
+        background: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-count.is-filled {
+        background: rgba(45, 103, 196, 0.28) !important;
+        border-color: rgba(110, 168, 254, 0.45) !important;
+        color: #9ec5fe !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-acc-add {
+        background: rgba(45, 103, 196, 0.2) !important;
+        border-color: rgba(110, 168, 254, 0.5) !important;
+        color: #9ec5fe !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-acc-add:hover {
+        background: var(--hero-dm-accent) !important;
+        border-color: var(--hero-dm-accent) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .container-table table thead tr:first-child th,
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody tr td {
+        border-right-color: var(--hero-dm-border-subtle) !important;
+        border-bottom-color: var(--hero-dm-border-subtle) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .container-table table thead tr:first-child th,
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table thead th[data-hero-col="selection"],
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table thead th[data-hero-sticky2="1"] {
+        background-color: var(--hero-dm-surface-alt) !important;
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody tr,
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table tbody tr td[data-hero-col="selection"],
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table tbody tr td[data-hero-sticky2="1"] {
+        background-color: var(--hero-dm-surface) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody tr:nth-child(even),
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table tbody tr:nth-child(even) td[data-hero-col="selection"],
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table tbody tr:nth-child(even) td[data-hero-sticky2="1"] {
+        background-color: #1f2632 !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody tr:hover,
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody tr:hover td,
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table tbody tr:hover td[data-hero-col="selection"],
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table tbody tr:hover td[data-hero-sticky2="1"] {
+        background-color: var(--hero-dm-surface-hover) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table th[data-hero-sticky2="1"],
+    ${D} .transcript-view.hero-tr-compact .hero-tr-extra-grid .container-table.hero-tr-has-hscroll table td[data-hero-sticky2="1"] {
+        box-shadow: 2px 0 6px -1px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody tr td[data-hero-fail="1"],
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody tr:nth-child(even) td[data-hero-fail="1"],
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody tr:hover td[data-hero-fail="1"] {
+        background-color: rgba(224, 90, 64, 0.18) !important;
+        color: #ff7b72 !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .container-table table tbody td[data-hero-col="efx"][data-hero-fx-nonzero="1"] {
+        color: #ff7b72 !important;
+    }
+
+    ${D} .transcript-view.hero-tr-compact .container-table table .empty {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    /* Элементы нашего userscript: модалка создания справки */
+    ${D} #hero-ref-modal-backdrop {
+        background: rgba(7, 10, 15, 0.72) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-modal {
+        background: var(--hero-dm-surface) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-modal-header {
+        border-bottom-color: var(--hero-dm-border) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-modal-title {
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-all-link {
+        color: var(--hero-dm-link) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-all-link:hover {
+        color: var(--hero-dm-link-hover) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-modal-close {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-modal-close:hover {
+        background: var(--hero-dm-surface-hover) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-status-box {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-status-box.is-error {
+        background: rgba(224, 90, 64, 0.14) !important;
+        border-color: rgba(224, 90, 64, 0.45) !important;
+        color: #ff7b72 !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-retry-btn {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-link) !important;
+        color: var(--hero-dm-link) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-field label {
+        color: var(--hero-dm-text-secondary) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-student-box {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-student-id {
+        color: var(--hero-dm-text-muted) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-select {
+        background: var(--hero-dm-input-bg) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-select:focus {
+        border-color: #4b83e0 !important;
+        box-shadow: 0 0 0 2px rgba(75, 131, 224, 0.28) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-select.is-invalid {
+        border-color: #e05a40 !important;
+        box-shadow: 0 0 0 2px rgba(224, 90, 64, 0.22) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-error {
+        color: #ff7b72 !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-btn-cancel {
+        background: var(--hero-dm-surface-alt) !important;
+        border-color: var(--hero-dm-border) !important;
+        color: var(--hero-dm-text) !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-btn-cancel:hover {
+        background: var(--hero-dm-surface-hover) !important;
+        border-color: #465772 !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-btn-submit {
+        background: var(--hero-dm-accent) !important;
+        border-color: var(--hero-dm-accent) !important;
+        color: #ffffff !important;
+    }
+
+    ${D} #hero-ref-modal-backdrop .hero-ref-btn-submit:hover:not(:disabled) {
+        background: var(--hero-dm-accent-hover) !important;
+        border-color: var(--hero-dm-accent-hover) !important;
+    }
+
     /* Элементы нашего userscript: кнопки навигации */
     ${D} .hero-nav-btn {
         background: var(--hero-dm-surface-alt) !important;
