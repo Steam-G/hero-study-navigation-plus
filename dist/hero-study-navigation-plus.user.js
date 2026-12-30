@@ -1238,19 +1238,22 @@
         border-color: var(--hero-dm-accent-hover) !important;
     }
 
-    ${D} #hero-gb-select-waiting {
+    ${D} #hero-gb-select-waiting,
+    ${D} #hero-gb-select-zero-mark {
         background: var(--hero-dm-surface-alt) !important;
         border-color: #465772 !important;
         color: var(--hero-dm-text-secondary) !important;
     }
 
-    ${D} #hero-gb-select-waiting:hover:not(:disabled) {
+    ${D} #hero-gb-select-waiting:hover:not(:disabled),
+    ${D} #hero-gb-select-zero-mark:hover:not(:disabled) {
         background: #364459 !important;
         border-color: #5b6f8f !important;
         color: #ffffff !important;
     }
 
-    ${D} #hero-gb-select-waiting.is-active {
+    ${D} #hero-gb-select-waiting.is-active,
+    ${D} #hero-gb-select-zero-mark.is-active {
         background: var(--hero-dm-accent) !important;
         border-color: var(--hero-dm-accent) !important;
         color: #ffffff !important;
@@ -5182,6 +5185,8 @@
 	var FILL_STEP_DELAY_MS = 150;
 	var FILL_HIGHLIGHT_MS = 2500;
 	var FILL_DONE_BADGE_MS = 2e3;
+	var ZERO_MARK_BTN_ID = "hero-gb-select-zero-mark";
+	var ZERO_MARK_WRAP_CLASS = "hero-gb-zero-mark-wrap";
 	var KNOWN_COLUMNS = new Set([
 		"selection",
 		"id",
@@ -5304,13 +5309,15 @@ ${scope} [data-hero-col="other"] {
 }
 
 /* Кнопка выбора строк со статусом «Ожидание» (видна в обоих режимах) */
-.gradebook-view .count-learner-info .${WAIT_WRAP_CLASS} {
+.gradebook-view .count-learner-info .${WAIT_WRAP_CLASS},
+.gradebook-view .count-learner-info .${ZERO_MARK_WRAP_CLASS} {
     display: inline-flex !important;
     align-items: center !important;
     gap: 8px !important;
 }
 
-#${WAIT_BTN_ID} {
+#${WAIT_BTN_ID},
+#${ZERO_MARK_BTN_ID} {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -5327,24 +5334,28 @@ ${scope} [data-hero-col="other"] {
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-#${WAIT_BTN_ID}:hover:not(:disabled) {
+#${WAIT_BTN_ID}:hover:not(:disabled),
+#${ZERO_MARK_BTN_ID}:hover:not(:disabled) {
     background: #576478;
     color: #ffffff;
 }
 
-#${WAIT_BTN_ID}.is-active {
+#${WAIT_BTN_ID}.is-active,
+#${ZERO_MARK_BTN_ID}.is-active {
     background: #2d67c4;
     border-color: #2d67c4;
     color: #ffffff;
 }
 
-#${WAIT_BTN_ID}.is-active:hover:not(:disabled) {
+#${WAIT_BTN_ID}.is-active:hover:not(:disabled),
+#${ZERO_MARK_BTN_ID}.is-active:hover:not(:disabled) {
     background: #2355a6;
     border-color: #2355a6;
     color: #ffffff;
 }
 
-#${WAIT_BTN_ID}:disabled {
+#${WAIT_BTN_ID}:disabled,
+#${ZERO_MARK_BTN_ID}:disabled {
     opacity: 0.45;
     cursor: not-allowed;
     pointer-events: auto;
@@ -5838,6 +5849,51 @@ ${table} td[data-hero-col="comment_late"] a {
 	function sleep(ms) {
 		return new Promise((resolve) => setTimeout(resolve, ms));
 	}
+	function isZeroMarkRow(tr) {
+		const markCell = tr.querySelector("td[data-hero-col=\"mark\"], td.change-status");
+		if (!markCell) return false;
+		const input = markCell.querySelector("input[name=\"mark\"]");
+		const raw = (input ? input.value : markCell.textContent || "").replace(/\s+/g, " ").trim();
+		if (raw === "") return false;
+		const num = Number(raw.replace(",", "."));
+		return Number.isFinite(num) && num === 0;
+	}
+	function getZeroMarkSelectionSnapshot(view) {
+		const mainTable = view.querySelector("#model-grid table:not(.fixed)");
+		const allCheckboxes = [];
+		const zeroMarkCheckboxes = [];
+		let checkedCount = 0;
+		let zeroMarkCheckedCount = 0;
+		if (mainTable) mainTable.querySelectorAll("tbody tr").forEach((tr) => {
+			const cb = tr.querySelector("input[type=\"checkbox\"][name=\"selection[]\"], td:first-child input[type=\"checkbox\"]");
+			if (!cb) return;
+			allCheckboxes.push(cb);
+			if (cb.checked) checkedCount++;
+			if (isZeroMarkRow(tr)) {
+				zeroMarkCheckboxes.push(cb);
+				if (cb.checked) zeroMarkCheckedCount++;
+			}
+		});
+		const isOnlyZeroMarkSelected = zeroMarkCheckboxes.length > 0 && zeroMarkCheckedCount === zeroMarkCheckboxes.length && checkedCount === zeroMarkCheckboxes.length;
+		return {
+			allCheckboxes,
+			zeroMarkCheckboxes,
+			checkedCount,
+			zeroMarkCheckedCount,
+			isOnlyZeroMarkSelected
+		};
+	}
+	function applyRowSelection(view, allCheckboxes, targetSet) {
+		allCheckboxes.forEach((cb) => {
+			cb.checked = targetSet.has(cb);
+		});
+		const allSelected = allCheckboxes.length > 0 && targetSet.size === allCheckboxes.length;
+		view.querySelectorAll("#model-grid input.select-on-check-all").forEach((checkAll) => {
+			checkAll.checked = allSelected;
+		});
+		const triggerInput = allCheckboxes[0];
+		if (triggerInput) triggerInput.dispatchEvent(new Event("change", { bubbles: true }));
+	}
 	function markRdFailRows(mainTable, columnMap) {
 		const hasRdColumn = columnMap.includes("rd") || !!mainTable.querySelector("thead [data-hero-col=\"rd\"]");
 		let failCount = 0;
@@ -5943,16 +5999,70 @@ ${table} td[data-hero-col="comment_late"] a {
 			const snapshot = getSelectionSnapshot(view);
 			if (snapshot.waitingCheckboxes.length === 0) return;
 			const targetSet = snapshot.isOnlyWaitingSelected ? new Set() : new Set(snapshot.waitingCheckboxes);
-			snapshot.allCheckboxes.forEach((cb) => {
-				cb.checked = targetSet.has(cb);
-			});
-			const allSelected = snapshot.allCheckboxes.length > 0 && targetSet.size === snapshot.allCheckboxes.length;
-			view.querySelectorAll("#model-grid input.select-on-check-all").forEach((checkAll) => {
-				checkAll.checked = allSelected;
-			});
-			const triggerInput = snapshot.allCheckboxes[0];
-			if (triggerInput) triggerInput.dispatchEvent(new Event("change", { bubbles: true }));
+			applyRowSelection(view, snapshot.allCheckboxes, targetSet);
 			updateWaitingButton(view);
+			updateZeroMarkButton(view);
+		}
+		function updateZeroMarkButton(view) {
+			const btn = document.getElementById(ZERO_MARK_BTN_ID);
+			if (!btn) return;
+			const { zeroMarkCheckboxes, isOnlyZeroMarkSelected } = getZeroMarkSelectionSnapshot(view);
+			const count = zeroMarkCheckboxes.length;
+			btn.disabled = count === 0;
+			btn.classList.toggle("is-active", isOnlyZeroMarkSelected);
+			btn.setAttribute("aria-pressed", String(isOnlyZeroMarkSelected));
+			if (isOnlyZeroMarkSelected) {
+				btn.textContent = "Снять выбор (0)";
+				btn.title = "Снять выделение со всех строк";
+			} else if (count > 0) {
+				btn.textContent = `Выбрать с 0 (${count})`;
+				btn.title = `Выбрать все строки с оценкой 0 (${count})`;
+			} else {
+				btn.textContent = "Выбрать с 0";
+				btn.title = "Нет строк с оценкой 0";
+			}
+		}
+		function toggleSelectZeroMark(view) {
+			const snapshot = getZeroMarkSelectionSnapshot(view);
+			if (snapshot.zeroMarkCheckboxes.length === 0) return;
+			const targetSet = snapshot.isOnlyZeroMarkSelected ? new Set() : new Set(snapshot.zeroMarkCheckboxes);
+			applyRowSelection(view, snapshot.allCheckboxes, targetSet);
+			updateWaitingButton(view);
+			updateZeroMarkButton(view);
+		}
+		function ensureZeroMarkButton(view) {
+			const mainTable = view.querySelector("#model-grid table:not(.fixed)");
+			const hasMarkColumn = !!mainTable?.querySelector("thead [data-hero-col=\"mark\"], tbody td.change-status, tbody input[name=\"mark\"]");
+			const hasCheckboxes = !!mainTable?.querySelector("tbody input[type=\"checkbox\"][name=\"selection[]\"], tbody td:first-child input[type=\"checkbox\"]");
+			let btn = document.getElementById(ZERO_MARK_BTN_ID);
+			if (!hasMarkColumn || !hasCheckboxes) {
+				if (btn) {
+					const wrap = btn.closest(`.${ZERO_MARK_WRAP_CLASS}`);
+					if (wrap) wrap.remove();
+					else btn.remove();
+				}
+				return;
+			}
+			const statsRow = view.querySelector(".count-learner-info");
+			const navGroup = view.querySelector(".nav-btn-group");
+			if (!btn) {
+				btn = document.createElement("button");
+				btn.id = ZERO_MARK_BTN_ID;
+				btn.type = "button";
+				btn.addEventListener("click", () => {
+					toggleSelectZeroMark(view);
+				});
+			}
+			if (statsRow) {
+				let wrap = statsRow.querySelector(`.${ZERO_MARK_WRAP_CLASS}`);
+				if (!wrap) {
+					wrap = document.createElement("div");
+					wrap.className = ZERO_MARK_WRAP_CLASS;
+					statsRow.appendChild(wrap);
+				}
+				if (btn.parentElement !== wrap) wrap.appendChild(btn);
+			} else if (navGroup && btn.parentElement !== navGroup) navGroup.appendChild(btn);
+			updateZeroMarkButton(view);
 		}
 		function ensureWaitingButton(view) {
 			const waitStat = view.querySelector(".count-learner-info i.statusCount[data-id=\"0\"]");
@@ -6064,25 +6174,31 @@ ${table} td[data-hero-col="comment_late"] a {
 		function bindSelectionListeners(view) {
 			if (selectionListenersBound) return;
 			selectionListenersBound = true;
-			const scheduleBtnUpdate = () => {
-				requestAnimationFrame(() => updateWaitingButton(view));
+			const scheduleSelectionUpdate = () => {
+				requestAnimationFrame(() => {
+					updateWaitingButton(view);
+					updateZeroMarkButton(view);
+				});
 			};
-			const scheduleAbsentUpdate = () => {
-				requestAnimationFrame(() => updateAbsentZeroButton(view));
+			const scheduleMarkUpdate = () => {
+				requestAnimationFrame(() => {
+					updateAbsentZeroButton(view);
+					updateZeroMarkButton(view);
+				});
 			};
 			view.addEventListener("input", (event) => {
 				const target = event.target;
-				if (target instanceof HTMLInputElement && target.matches("input[name=\"mark\"]")) scheduleAbsentUpdate();
+				if (target instanceof HTMLInputElement && target.matches("input[name=\"mark\"]")) scheduleMarkUpdate();
 			});
 			view.addEventListener("change", (event) => {
 				const target = event.target;
 				if (!(target instanceof HTMLInputElement)) return;
-				if (target.matches("input[name=\"selection[]\"]") || target.matches("input.select-on-check-all")) scheduleBtnUpdate();
-				if (target.matches("input[name=\"mark\"]")) scheduleAbsentUpdate();
+				if (target.matches("input[name=\"selection[]\"]") || target.matches("input.select-on-check-all")) scheduleSelectionUpdate();
+				if (target.matches("input[name=\"mark\"]")) scheduleMarkUpdate();
 			});
 			view.addEventListener("click", (event) => {
 				const target = event.target;
-				if (target instanceof Element && target.closest("#showRow .icon-wrapper, input.select-on-check-all")) scheduleBtnUpdate();
+				if (target instanceof Element && target.closest("#showRow .icon-wrapper, input.select-on-check-all")) scheduleSelectionUpdate();
 			});
 		}
 		function applyMode(view) {
@@ -6121,6 +6237,7 @@ ${table} td[data-hero-col="comment_late"] a {
 			lastHasEmptyFilters = hasEmptyFilters;
 			updateWaitingButton(view);
 			ensureAbsentZeroButton(view);
+			ensureZeroMarkButton(view);
 			if (changed || forceSync) dispatchResizeSync$2();
 		}
 		function scheduleRefresh(view) {
@@ -6152,6 +6269,7 @@ ${table} td[data-hero-col="comment_late"] a {
 			const container = document.querySelector(".gradebook-view .container-table");
 			const mainTable = document.querySelector(".gradebook-view #model-grid table:not(.fixed)");
 			const snapshot = view ? getSelectionSnapshot(view) : null;
+			const zeroMarkSnapshot = view ? getZeroMarkSelectionSnapshot(view) : null;
 			const absentZero = view ? getAbsentZeroTargets(view) : null;
 			const rdFailCount = mainTable ? mainTable.querySelectorAll(`tbody tr.${RD_FAIL_CLASS}`).length : null;
 			return {
@@ -6160,6 +6278,8 @@ ${table} td[data-hero-col="comment_late"] a {
 				hasEmptyFilters: lastHasEmptyFilters,
 				waitingCount: snapshot ? snapshot.waitingCheckboxes.length : null,
 				onlyWaitingSelected: snapshot ? snapshot.isOnlyWaitingSelected : null,
+				zeroMarkCount: zeroMarkSnapshot ? zeroMarkSnapshot.zeroMarkCheckboxes.length : null,
+				onlyZeroMarkSelected: zeroMarkSnapshot ? zeroMarkSnapshot.isOnlyZeroMarkSelected : null,
 				absentZeroTargetsCount: absentZero ? absentZero.targets.length : null,
 				rdFailCount,
 				tableScrollWidth: container ? container.scrollWidth : null,

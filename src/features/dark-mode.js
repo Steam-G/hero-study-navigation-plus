@@ -1156,19 +1156,22 @@ function buildStyles() {
         border-color: var(--hero-dm-accent-hover) !important;
     }
 
-    ${D} #hero-gb-select-waiting {
+    ${D} #hero-gb-select-waiting,
+    ${D} #hero-gb-select-zero-mark {
         background: var(--hero-dm-surface-alt) !important;
         border-color: #465772 !important;
         color: var(--hero-dm-text-secondary) !important;
     }
 
-    ${D} #hero-gb-select-waiting:hover:not(:disabled) {
+    ${D} #hero-gb-select-waiting:hover:not(:disabled),
+    ${D} #hero-gb-select-zero-mark:hover:not(:disabled) {
         background: #364459 !important;
         border-color: #5b6f8f !important;
         color: #ffffff !important;
     }
 
-    ${D} #hero-gb-select-waiting.is-active {
+    ${D} #hero-gb-select-waiting.is-active,
+    ${D} #hero-gb-select-zero-mark.is-active {
         background: var(--hero-dm-accent) !important;
         border-color: var(--hero-dm-accent) !important;
         color: #ffffff !important;
