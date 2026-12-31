@@ -4,6 +4,7 @@ import { initFastRatings } from './features/fast-ratings.js';
 import { initGradebookCompact } from './features/gradebook.js';
 import { initIupCompact } from './features/iup-view.js';
 import { initNavigation } from './features/navigation.js';
+import { initSyncDataCompact } from './features/sync-view.js';
 import { initSyncDataWatcher } from './features/sync-watcher.js';
 import { initTranscriptCompact } from './features/transcript-view.js';
 import { initTranscriptButtons } from './features/transcript.js';
@@ -41,6 +42,10 @@ onDomReady(() => {
 
     if (initSyncDataWatcher(path)) {
         activeFeatures.push('sync-watcher');
+    }
+
+    if (initSyncDataCompact(path)) {
+        activeFeatures.push('sync-view');
     }
 
     if (initGradebookCompact(path)) {
